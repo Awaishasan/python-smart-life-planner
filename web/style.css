@@ -1,0 +1,233 @@
+/* Smart Life Planner — project preview styles.
+   Clean, responsive, mobile-friendly. Palette matches the PDF reports:
+   navy #1F4E79, light blue #EAF0F6, teal accent #2E7D6B. */
+
+:root {
+  --navy: #1f4e79;
+  --navy-dark: #16365c;
+  --light: #eaf0f6;
+  --light-2: #d9e2ec;
+  --teal: #2e7d6b;
+  --ink: #1f2937;
+  --grey: #555;
+  --border: #9db2c8;
+  --amber-bg: #fff4d6;
+  --amber-border: #b7791f;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  line-height: 1.6;
+  background: #fff;
+}
+
+a { color: var(--navy); }
+a:hover { color: var(--teal); }
+
+/* --- header / nav --- */
+header {
+  background: var(--navy);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.nav {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0.6rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.nav .brand {
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.15rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav nav { margin-left: auto; }
+.nav nav a {
+  color: #d9e2ec;
+  text-decoration: none;
+  margin-left: 1rem;
+  font-size: 0.95rem;
+}
+.nav nav a:hover { color: #fff; text-decoration: underline; }
+.nav-toggle {
+  display: none;
+  margin-left: auto;
+  background: none;
+  border: 1px solid #d9e2ec;
+  color: #fff;
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* --- hero --- */
+.hero {
+  background: var(--light);
+  border-bottom: 1px solid var(--border);
+  padding: 2.5rem 1rem 2rem;
+  text-align: center;
+}
+.hero h1 { color: var(--navy); margin: 0 0 0.5rem; font-size: 2.1rem; }
+.hero p { max-width: 720px; margin: 0.4rem auto; }
+.hero .tagline { font-size: 1.1rem; color: var(--navy-dark); }
+.hero .cta { margin-top: 1.2rem; }
+.btn {
+  display: inline-block;
+  background: var(--navy);
+  color: #fff;
+  text-decoration: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius);
+  margin: 0.2rem;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.btn:hover { background: var(--navy-dark); color: #fff; }
+.btn.secondary { background: var(--teal); }
+.btn.secondary:hover { background: #256b5c; }
+
+/* --- layout --- */
+main { max-width: 1080px; margin: 0 auto; padding: 1rem; }
+section { padding: 1.5rem 0; border-bottom: 1px solid var(--light-2); }
+section:last-child { border-bottom: none; }
+h2 { color: var(--navy); margin-top: 0; }
+h3 { color: var(--navy-dark); }
+
+/* --- cards / grids --- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  background: #fff;
+}
+.card h3 { margin-top: 0; }
+.card ul { padding-left: 1.2rem; margin-bottom: 0; }
+
+/* --- tech stack --- */
+.stack { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; }
+.stack li {
+  background: var(--light);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.95rem;
+}
+
+/* --- diagrams / screenshots --- */
+figure { margin: 1.5rem 0; }
+figure img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+}
+figcaption { color: var(--grey); font-size: 0.9rem; margin-top: 0.4rem; }
+.diagram-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+.diagram-grid figure { margin: 0; }
+
+/* --- code / terminal output --- */
+pre {
+  background: #10233a;
+  color: #e6edf3;
+  padding: 1rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+code { font-family: Consolas, "Courier New", monospace; }
+p code, li code {
+  background: var(--light);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.92em;
+}
+.cmd { position: relative; }
+.copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.copy-btn:hover { background: #256b5c; }
+
+/* --- tabs --- */
+.tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0; }
+.tab-btn {
+  background: var(--light);
+  border: 1px solid var(--border);
+  border-radius: 8px 8px 0 0;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  border-bottom: none;
+}
+.tab-btn.active { background: #10233a; color: #fff; border-color: #10233a; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.tab-panel pre { border-radius: 0 var(--radius) var(--radius) var(--radius); margin-top: 0; }
+
+/* --- notice --- */
+.notice {
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+}
+.notice h3 { margin-top: 0; }
+
+/* --- footer --- */
+footer {
+  background: var(--navy-dark);
+  color: #d9e2ec;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-size: 0.95rem;
+}
+footer a { color: #fff; }
+
+/* --- small screens --- */
+@media (max-width: 700px) {
+  .hero h1 { font-size: 1.6rem; }
+  .nav nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+  }
+  .nav nav.open { display: flex; }
+  .nav nav a { margin: 0.3rem 0; }
+  .nav-toggle { display: block; }
+  .nav { flex-wrap: wrap; }
+  pre { font-size: 0.78rem; }
+}

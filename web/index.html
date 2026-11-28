@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Life Planner — Pakistan Trip Planner &amp; Monthly Budget Manager</title>
+  <meta name="description" content="Smart Life Planner: plan trips across Pakistan inside your budget and manage your monthly budget. A Python CLI project by Awais Hassan.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#top">Smart Life Planner</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+    <nav id="mainNav">
+      <a href="#features">Features</a>
+      <a href="#tech">Tech Stack</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#diagrams">Diagrams</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#outputs">Outputs</a>
+      <a href="#install">Installation</a>
+      <a href="#developer">Developer</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <h1>Smart Life Planner</h1>
+  <p class="tagline">Pakistan Trip Planner &amp; Monthly Budget Manager</p>
+  <p>A menu-driven Python application that plans trips across Pakistan
+  inside your budget — with real cost estimates, feasibility checks and
+  cheaper alternatives — and manages your monthly budget with expense
+  tracking, savings and PDF reports.</p>
+  <p>All trip costs are <strong>estimates</strong>, not guaranteed prices.</p>
+  <div class="cta">
+    <a class="btn" href="https://github.com/Awaishasan/python-smart-life-planner">View on GitHub</a>
+    <a class="btn secondary" href="#install">Install &amp; Run</a>
+  </div>
+</div>
+
+<main>
+
+  <section id="about">
+    <h2>About the Project</h2>
+    <p><strong>Problem:</strong> planning a trip in Pakistan usually means
+    guessing costs in your head, and monthly spending is hard to track
+    without a simple tool. <strong>Smart Life Planner</strong> solves both:
+    it calculates a full estimated trip cost from real destination data,
+    tells you honestly whether the trip fits your budget, suggests cheaper
+    alternatives when it does not, and keeps your monthly budget,
+    categories and expenses in one place with PDF reports.</p>
+    <p><strong>Objectives:</strong> accurate trip cost calculation with a
+    5% emergency allowance; clear feasibility verdicts (Within Budget,
+    Exactly Within Budget, Over Budget); dynamically calculated
+    alternatives; safe JSON persistence; and professional PDF reports
+    with a developer footer and page numbers on every page.</p>
+  </section>
+
+  <section id="features">
+    <h2>Features</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Pakistan Trip Planner</h3>
+        <ul>
+          <li>10 destinations: Murree, Nathiagali, Swat, Kalam, Hunza, Skardu, Naran, Lahore, Islamabad, Fairy Meadows</li>
+          <li>Categories: Mountains, Historical Places, Lakes &amp; Nature, Any</li>
+          <li>Budget, Standard and Premium travel, transport and accommodation</li>
+          <li>Automatic transport, rooms (ceil, by room capacity), accommodation, food, activities and misc costs</li>
+          <li>5% emergency allowance; total and per-person cost; remaining budget or shortage</li>
+          <li>Zero-night trips cost zero accommodation</li>
+          <li>Feasibility: Within Budget / Exactly Within Budget / Over Budget</li>
+          <li>Cheaper alternatives calculated live: bigger budget, fewer travellers, shorter trip, other destination, cheaper preferences</li>
+          <li>Modify any input with preview, then confirm or cancel</li>
+          <li>Day-wise itinerary and saved confirmed trips</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Monthly Budget Manager</h3>
+        <ul>
+          <li>Home &amp; Kitchen and Personal Finance budget types, each with 11 default categories</li>
+          <li>Custom categories, planned amounts and actual expenses</li>
+          <li>Add, update and delete expenses (unknown categories are auto-added)</li>
+          <li>Category-wise totals, monthly summary, remaining balance</li>
+          <li>Overspending detection per category</li>
+          <li>Savings and savings percentage</li>
+          <li>Previous monthly budgets and previous PDF reports</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>General</h3>
+        <ul>
+          <li>Menu-driven CLI: Trip Planner, Budget Manager, Previous Reports, Developer Information, Exit</li>
+          <li>JSON persistence (<code>data/</code>) — missing, empty or corrupt files load as safe defaults</li>
+          <li>PDF reports (reportlab) with developer footer and page numbers on every page</li>
+          <li>Unique report filenames — never overwrites an existing report</li>
+          <li>342 automated pytest tests, all passing</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="tech">
+    <h2>Technology Stack</h2>
+    <ul class="stack">
+      <li>Python 3.10+ (developed and tested on Python 3.12)</li>
+      <li>reportlab 4+ — PDF reports</li>
+      <li>pytest 8+ — automated testing</li>
+      <li>JSON — data persistence</li>
+      <li>Python collections — Counter, defaultdict, deque, namedtuple</li>
+      <li>Object-Oriented Programming — models, services, utils</li>
+      <li>Git &amp; GitHub</li>
+    </ul>
+  </section>
+
+  <section id="architecture">
+    <h2>Project Architecture</h2>
+    <p>The application is layered: <code>main.py</code> handles the menu
+    and prompts; <code>services/</code> holds the business logic;
+    <code>models/</code> holds the data objects; <code>utils/</code> holds
+    validation, calculations and JSON storage; <code>pdf/</code> renders
+    the reports. Only <code>DataManager</code> touches the
+    <code>data/</code> files.</p>
+    <figure>
+      <img src="../docs/uml/system-architecture.svg" alt="System architecture diagram of Smart Life Planner">
+      <figcaption>System architecture — layers, modules and data flow.
+      <a href="../docs/uml/system-architecture.svg">Open full size</a></figcaption>
+    </figure>
+    <pre>python-smart-life-planner/
+├── main.py                 # CLI menu, prompts, display
+├── requirements.txt        # pytest, reportlab
+├── README.md
+├── requirment.md           # project requirements
+├── config/
+│   └── developer.json      # developer info (name, GitHub, email)
+├── models/                 # Destination, TripPlan, MonthlyBudget, Expense
+├── services/               # TripPlanner, TripCalculator, FeasibilityChecker,
+│                           # TripOptimizer, BudgetManager, ReportGenerator
+├── utils/                  # validators, calculations, data_manager
+├── pdf/
+│   └── pdf_generator.py    # reportlab PDF reports
+├── data/                   # destinations.json, trips.json, budgets.json, reports.json
+├── reports/                # generated PDFs (created at runtime)
+├── docs/
+│   ├── uml/                # 6 SVG diagrams
+│   ├── screenshots/        # PDF report screenshots
+│   └── project-documentation.md
+├── web/                    # this HTML preview
+└── tests/                  # 342 pytest tests in 8 files</pre>
+    <p>Full documentation: <a href="../docs/project-documentation.md">docs/project-documentation.md</a></p>
+  </section>
+
+  <section id="diagrams">
+    <h2>UML &amp; Workflow Diagrams</h2>
+    <p>All diagrams describe the real implemented code — real class names,
+    methods and flows. SVG sources live in
+    <code>docs/uml/</code>.</p>
+    <div class="diagram-grid">
+      <figure>
+        <img src="../docs/uml/trip-planning-workflow.svg" alt="Trip planning workflow diagram">
+        <figcaption>Trip planning workflow.
+        <a href="../docs/uml/trip-planning-workflow.svg">Open full size</a></figcaption>
+      </figure>
+      <figure>
+        <img src="../docs/uml/budget-management-workflow.svg" alt="Budget management workflow diagram">
+        <figcaption>Budget management workflow.
+        <a href="../docs/uml/budget-management-workflow.svg">Open full size</a></figcaption>
+      </figure>
+      <figure>
+        <img src="../docs/uml/uml-use-case.svg" alt="UML use case diagram">
+        <figcaption>UML use case diagram.
+        <a href="../docs/uml/uml-use-case.svg">Open full size</a></figcaption>
+      </figure>
+      <figure>
+        <img src="../docs/uml/uml-class.svg" alt="UML class diagram">
+        <figcaption>UML class diagram.
+        <a href="../docs/uml/uml-class.svg">Open full size</a></figcaption>
+      </figure>
+      <figure>
+        <img src="../docs/uml/trip-calculation-sequence.svg" alt="Trip cost calculation sequence diagram">
+        <figcaption>Trip cost calculation sequence diagram.
+        <a href="../docs/uml/trip-calculation-sequence.svg">Open full size</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="screenshots">
+    <h2>Screenshots — PDF Reports</h2>
+    <p>Real pages from PDF reports generated by the application.</p>
+    <div class="diagram-grid">
+      <figure>
+        <img src="../docs/screenshots/trip_report-1.png" alt="First page of a generated trip PDF report">
+        <figcaption>Trip PDF report — first page (Hunza trip).</figcaption>
+      </figure>
+      <figure>
+        <img src="../docs/screenshots/budget_report-1.png" alt="First page of a generated budget PDF report">
+        <figcaption>Monthly budget PDF report — first page.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="outputs">
+    <h2>Real Application Outputs</h2>
+    <p>Captured on 28 November 2026 by running <code>python main.py</code>.
+    The file paths shown are from the machine where the demo was run; on
+    your machine they will point at your own project folder.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-trip-over">Trip — Over Budget</button>
+      <button class="tab-btn" data-tab="tab-trip-ok">Trip — Confirmed + PDF</button>
+      <button class="tab-btn" data-tab="tab-budget">Budget — Summary + PDF</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-trip-over">
+<pre>Enter your budget (PKR):   !! budget must be greater than zero, got -5000.0.
+Enter your budget (PKR):   !! budget must be a number, got 'abc'.
+Enter your budget (PKR):
+Destination: Hunza (Islamabad -&gt; Hunza)
+Travellers: 4 | Days: 5 | Nights: 4 | Category: Standard
+Transport: Standard | Accommodation: Standard
+--------------------------------------------------------------
+  Transport                   PKR 72,000
+  Accommodation               PKR 64,000
+  Food                        PKR 36,000
+  Activities                  PKR 16,000
+  Miscellaneous                PKR 6,000
+  Subtotal                   PKR 194,000
+  Emergency allowance (5%)        PKR 9,700
+  TOTAL ESTIMATED COST       PKR 203,700
+--------------------------------------------------------------
+  Cost per person: PKR 50,925 | Rooms needed: 1
+  Budget: PKR 100,000
+  SHORTAGE: PKR 103,700 over budget
+  Feasibility: Over Budget
+  Note: all costs are estimates, not guaranteed prices.
+
+--- Cheaper alternatives (all fit the budget) ---
+  1. [increase_budget] Increase budget to PKR 203,700 (add PKR 103,700) - total PKR 203,700, remaining PKR 0
+  2. [change_destination] Visit Murree instead of Hunza - total PKR 81,060 - total PKR 81,060, remaining PKR 18,940
+  3. [change_destination] Visit Nathiagali instead of Hunza - total PKR 94,290 - total PKR 94,290, remaining PKR 5,710
+
+--- Preview of the changed plan ---
+
+Destination: Hunza (Islamabad -&gt; Hunza)
+Travellers: 4 | Days: 5 | Nights: 4 | Category: Standard
+Transport: Standard | Accommodation: Standard
+--------------------------------------------------------------
+  Transport                   PKR 72,000
+  Accommodation               PKR 64,000
+  Food                        PKR 36,000
+  Activities                  PKR 16,000
+  Miscellaneous                PKR 6,000
+  Subtotal                   PKR 194,000
+  Emergency allowance (5%)        PKR 9,700
+  TOTAL ESTIMATED COST       PKR 203,700
+--------------------------------------------------------------
+  Cost per person: PKR 50,925 | Rooms needed: 1
+  Budget: PKR 250,000
+  Remaining budget: PKR 46,300
+  Feasibility: Within Budget
+  Note: all costs are estimates, not guaranteed prices.
+Confirm these changes? (y/n): Changes cancelled. The plan is unchanged.</pre>
+    </div>
+
+    <div class="tab-panel" id="tab-trip-ok">
+<pre>Destination: Hunza (Islamabad -&gt; Hunza)
+Travellers: 4 | Days: 5 | Nights: 4 | Category: Standard
+Transport: Standard | Accommodation: Standard
+--------------------------------------------------------------
+  Transport                   PKR 72,000
+  Accommodation               PKR 64,000
+  Food                        PKR 36,000
+  Activities                  PKR 16,000
+  Miscellaneous                PKR 6,000
+  Subtotal                   PKR 194,000
+  Emergency allowance (5%)        PKR 9,700
+  TOTAL ESTIMATED COST       PKR 203,700
+--------------------------------------------------------------
+  Cost per person: PKR 50,925 | Rooms needed: 1
+  Budget: PKR 300,000
+  Remaining budget: PKR 96,300
+  Feasibility: Within Budget
+  Note: all costs are estimates, not guaranteed prices.
+
+--- Day-wise Itinerary: Hunza (5 days, 4 nights) ---
+Day 1: Departure from Islamabad - arrival in Hunza
+  - Depart from Islamabad in the morning
+  - Travel to Hunza (Gilgit-Baltistan)
+  - Arrive in Hunza and settle in
+  - Check in to the hotel
+  - Evening leisure - explore the nearby area
+Day 2: Explore Hunza - Day 2
+  - Visit scenic viewpoints and enjoy the mountain views
+  - Go for a guided hike on nearby trails
+  - Explore the local bazaar and shop for handicrafts
+  - Experience the culture and food of Gilgit-Baltistan
+Day 3: Explore Hunza - Day 3
+  - Visit scenic viewpoints and enjoy the mountain views
+  - Go for a guided hike on nearby trails
+  - Explore the local bazaar and shop for handicrafts
+  - Experience the culture and food of Gilgit-Baltistan
+Day 4: Explore Hunza - Day 4
+  - Visit scenic viewpoints and enjoy the mountain views
+  - Go for a guided hike on nearby trails
+  - Explore the local bazaar and shop for handicrafts
+  - Experience the culture and food of Gilgit-Baltistan
+Day 5: Return to Islamabad
+  - Check out from the hotel
+  - Last sightseeing around Hunza
+  - Return journey to Islamabad
+
+Plan confirmed and saved. Status: confirmed.
+Generate the PDF trip report? (y/n): PDF saved: /home/hatch/workspace/goals/smart-life-planner-final-project/files/smart-life-planner/python-smart-life-planner/reports/SmartLifePlanner_Trip_SLP-TRIP-20261128-268F.pdf
+
+==============================================================
+Previous Reports
+==============================================================
+  1. [trip] Pakistan Trip Plan - Hunza
+      Report ID: SLP-TRIP-20261128-268F | File: SmartLifePlanner_Trip_SLP-TRIP-20261128-268F.pdf | Created: 2026-11-28T06:10:59</pre>
+    </div>
+
+    <div class="tab-panel" id="tab-budget">
+<pre>Budget created for 2026-11 (Home &amp; Kitchen) - PKR 150,000.
+Planned amount for 'Grocery' set to PKR 40,000.
+Expense recorded (16ebd375be8e).
+Expense recorded (a005f0046324).
+
+--- 2026-11 | Home &amp; Kitchen ---
+  Total amount:      PKR 150,000
+  Total planned:     PKR 40,000
+  Total actual:      PKR 20,500
+  Remaining balance: PKR 129,500
+  Savings:           PKR 129,500 (86.3%)
+  Unallocated:       PKR 110,000
+  Overspending in: Electricity
+
+PDF saved: /home/hatch/workspace/goals/smart-life-planner-final-project/files/smart-life-planner/python-smart-life-planner/reports/SmartLifePlanner_Budget_SLP-BUDGET-20261128-AA4D.pdf</pre>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Installation</h2>
+    <h3>Windows (PowerShell)</h3>
+    <div class="cmd">
+      <button class="copy-btn" data-copy="cmd-win">Copy</button>
+<pre id="cmd-win">git clone https://github.com/Awaishasan/python-smart-life-planner.git
+cd python-smart-life-planner
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python main.py</pre>
+    </div>
+    <h3>Linux / macOS</h3>
+    <div class="cmd">
+      <button class="copy-btn" data-copy="cmd-nix">Copy</button>
+<pre id="cmd-nix">git clone https://github.com/Awaishasan/python-smart-life-planner.git
+cd python-smart-life-planner
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+python main.py</pre>
+    </div>
+    <h3>Run the tests</h3>
+    <div class="cmd">
+      <button class="copy-btn" data-copy="cmd-test">Copy</button>
+<pre id="cmd-test">pytest -v</pre>
+    </div>
+    <p>Requirements: Python 3.10 or newer and Git. No other setup is
+    needed — destination data ships in <code>data/destinations.json</code>.</p>
+    <h3>Local preview of this page</h3>
+    <p>Open <code>web/index.html</code> directly in a browser, or serve
+    the project folder so the relative diagram and screenshot links work:</p>
+    <div class="cmd">
+      <button class="copy-btn" data-copy="cmd-serve">Copy</button>
+<pre id="cmd-serve">python -m http.server 8000
+# then open http://localhost:8000/web/index.html</pre>
+    </div>
+    <div class="notice">
+      <h3>GitHub Pages — live URL: PENDING</h3>
+      <p>This preview is not deployed yet, so there is no live link.
+      To deploy it:</p>
+      <ol>
+        <li>Open the repository on GitHub and go to <strong>Settings &rarr; Pages</strong>.</li>
+        <li>Under <strong>Build and deployment</strong>, choose <strong>Deploy from a branch</strong>.</li>
+        <li>Select branch <code>main</code> and folder <code>/ (root)</code>, then save.</li>
+        <li>Wait for the deployment, then open the published URL and check this page loads with its diagrams and screenshots.</li>
+        <li>Only then add the verified live URL to the README.</li>
+      </ol>
+      <p><em>Note:</em> because the page lives in <code>web/</code>, the
+      Pages URL would be
+      <code>https://awaishasan.github.io/python-smart-life-planner/web/</code>
+      — but that address is <strong>not verified</strong> and must not be
+      treated as live until the steps above are done and the page is
+      confirmed reachable.</p>
+    </div>
+  </section>
+
+  <section id="developer">
+    <h2>Developer</h2>
+    <p><strong>Awais Hassan</strong></p>
+    <ul>
+      <li>GitHub: <a href="https://github.com/Awaishasan">github.com/Awaishasan</a></li>
+      <li>Email: <a href="mailto:muhammadawaishassan1@gmail.com">muhammadawaishassan1@gmail.com</a></li>
+      <li>Repository: <a href="https://github.com/Awaishasan/python-smart-life-planner">github.com/Awaishasan/python-smart-life-planner</a></li>
+      <li>Live preview (GitHub Pages): pending — see the deployment steps above.</li>
+    </ul>
+    <p>Developer details are also kept in <code>config/developer.json</code>
+    and appear in the footer of every generated PDF report.</p>
+  </section>
+
+</main>
+
+<footer>
+  Smart Life Planner v1.0.0 — Developed by Awais Hassan |
+  GitHub: <a href="https://github.com/Awaishasan">Awaishasan</a> |
+  <a href="mailto:muhammadawaishassan1@gmail.com">muhammadawaishassan1@gmail.com</a>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
