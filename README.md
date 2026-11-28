@@ -200,6 +200,7 @@ python-smart-life-planner/
 │   ├── sample-reports/     # sample trip + budget PDFs
 │   └── project-documentation.md
 ├── web/                    # HTML project preview (index.html, style.css, script.js)
+│   └── app/                # working web UI (index.html, style.css, app.js)
 └── tests/                  # 342 pytest tests in 8 files
 ```
 
@@ -562,6 +563,8 @@ pytest -v
 
 *The same Trip Planner on a mobile screen.*
 
+**Try the working UI live:** [awaishasan.github.io/python-smart-life-planner/web/app/](https://awaishasan.github.io/python-smart-life-planner/web/app/) — the full app (Trip Planner, Budget Manager, Previous Reports, Developer Info) running in the browser. Trips and budgets are saved in your browser's local storage; costs are the same estimates as the Python app.
+
 ### System architecture
 
 ![System architecture](docs/uml/system-architecture.svg)
@@ -888,6 +891,19 @@ Deployed from branch `main`, folder `/ (root)`, via Settings → Pages
 (Deploy from a branch). The page was opened and confirmed loading with
 its diagrams and screenshots on 28 Nov 2026.
 
+### Working web UI — live link (verified 28 Nov 2026)
+
+**Live UI:** [awaishasan.github.io/python-smart-life-planner/web/app/](https://awaishasan.github.io/python-smart-life-planner/web/app/)
+
+The full app as a static web page in [`web/app/`](web/app/)
+(`index.html`, `style.css`, `app.js` — plain HTML/CSS/JS, no build
+step, no external assets). Same destinations, formulas, alternatives,
+itinerary and budget rules as the Python app — verified against the
+Python code over 1,000 cost cases with zero differences. Trips,
+budgets and reports are saved in the browser's local storage. The
+page was opened on 28 Nov 2026 and confirmed showing the Hunza demo
+(total PKR 203,700, Within Budget).
+
 ---
 
 ## M. Developer Information
@@ -897,6 +913,7 @@ its diagrams and screenshots on 28 Nov 2026.
 - **Email:** [muhammadawaishassan1@gmail.com](mailto:muhammadawaishassan1@gmail.com)
 - **Project repository:** [github.com/Awaishasan/python-smart-life-planner](https://github.com/Awaishasan/python-smart-life-planner)
 - **HTML live preview (GitHub Pages):** [awaishasan.github.io/python-smart-life-planner/web/](https://awaishasan.github.io/python-smart-life-planner/web/)
+- **Working web UI (GitHub Pages):** [awaishasan.github.io/python-smart-life-planner/web/app/](https://awaishasan.github.io/python-smart-life-planner/web/app/)
 
 Developer details are kept in [`config/developer.json`](config/developer.json)
 and appear in the footer of every generated PDF report and under
