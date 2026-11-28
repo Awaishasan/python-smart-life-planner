@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="970" viewBox="0 0 1240 970" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1F4E79"/></marker><marker id="tri" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/></marker></defs>
+<rect x="0" y="0" width="1240" height="970" fill="#FFFFFF"/>
+<text x="620" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#1F4E79">Smart Life Planner — Class Diagram</text>
+<text x="620" y="56" text-anchor="middle" font-size="13" fill="#555555">Real classes from models/, services/, utils/ and pdf/ (dashed arrows are uses / creates relationships)</text>
+<rect x="20" y="90" width="270" height="193" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<rect x="20" y="90" width="270" height="30" rx="6" fill="#1F4E79"/>
+<rect x="20" y="114" width="270" height="6" fill="#1F4E79"/>
+<text x="155" y="110" text-anchor="middle" font-size="14" fill="#FFFFFF" font-weight="bold">Destination</text>
+<text x="30" y="136" text-anchor="start" font-size="11" fill="#1F2937">name: str · region: str · category: str</text>
+<text x="30" y="151" text-anchor="start" font-size="11" fill="#1F2937">transport_cost_per_person: float</text>
+<text x="30" y="166" text-anchor="start" font-size="11" fill="#1F2937">accommodation_cost_per_room_per_night: float</text>
+<text x="30" y="181" text-anchor="start" font-size="11" fill="#1F2937">food_cost_per_person_per_day: float</text>
+<text x="30" y="196" text-anchor="start" font-size="11" fill="#1F2937">activities_cost_per_person: float</text>
+<text x="30" y="211" text-anchor="start" font-size="11" fill="#1F2937">misc_cost_per_person: float</text>
+<text x="30" y="226" text-anchor="start" font-size="11" fill="#1F2937">room_capacity: int</text>
+<line x1="20" y1="239" x2="290" y2="239" stroke="#1F4E79" stroke-width="1"/>
+<text x="30" y="255" text-anchor="start" font-size="11" fill="#1F2937">from_dict(data)</text>
+<text x="30" y="270" text-anchor="start" font-size="11" fill="#1F2937">to_dict()</text>
+<rect x="315" y="90" width="300" height="178" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<rect x="315" y="90" width="300" height="30" rx="6" fill="#1F4E79"/>
+<rect x="315" y="114" width="300" height="6" fill="#1F4E79"/>
+<text x="465" y="110" text-anchor="middle" font-size="14" fill="#FFFFFF" font-weight="bold">TripPlan</text>
+<text x="325" y="136" text-anchor="start" font-size="11" fill="#1F2937">destination_name · departure_city</text>
+<text x="325" y="151" text-anchor="start" font-size="11" fill="#1F2937">travellers · days · nights · budget</text>
+<text x="325" y="166" text-anchor="start" font-size="11" fill="#1F2937">travel_category · transport_preference</text>
+<text x="325" y="181" text-anchor="start" font-size="11" fill="#1F2937">accommodation_preference · status</text>
+<text x="325" y="196" text-anchor="start" font-size="11" fill="#1F2937">cost_breakdown: dict · feasibility</text>
+<text x="325" y="211" text-anchor="start" font-size="11" fill="#1F2937">itinerary: list · report_id · created_at</text>
+<line x1="315" y1="224" x2="615" y2="224" stroke="#1F4E79" stroke-width="1"/>
+<text x="325" y="240" text-anchor="start" font-size="11" fill="#1F2937">total_cost · cost_per_person · remaining_budget</text>
+<text x="325" y="255" text-anchor="start" font-size="11" fill="#1F2937">from_dict(data) · to_dict()</text>
+<rect x="640" y="90" width="300" height="193" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<rect x="640" y="90" width="300" height="30" rx="6" fill="#1F4E79"/>
+<rect x="640" y="114" width="300" height="6" fill="#1F4E79"/>
+<text x="790" y="110" text-anchor="middle" font-size="14" fill="#FFFFFF" font-weight="bold">MonthlyBudget</text>
+<text x="650" y="136" text-anchor="start" font-size="11" fill="#1F2937">budget_id · month (YYYY-MM) · budget_type</text>
+<text x="650" y="151" text-anchor="start" font-size="11" fill="#1F2937">total_amount: float</text>
+<text x="650" y="166" text-anchor="start" font-size="11" fill="#1F2937">categories_planned: dict</text>
+<text x="650" y="181" text-anchor="start" font-size="11" fill="#1F2937">expenses: list[Expense] · created_at</text>
+<line x1="640" y1="194" x2="940" y2="194" stroke="#1F4E79" stroke-width="1"/>
+<text x="650" y="210" text-anchor="start" font-size="11" fill="#1F2937">new(...) · from_dict(data) · to_dict()</text>
+<text x="650" y="225" text-anchor="start" font-size="11" fill="#1F2937">total_planned() · total_actual()</text>
+<text x="650" y="240" text-anchor="start" font-size="11" fill="#1F2937">remaining_balance() · savings()</text>
+<text x="650" y="255" text-anchor="start" font-size="11" fill="#1F2937">savings_percentage() · category_summary()</text>
+<text x="650" y="270" text-anchor="start" font-size="11" fill="#1F2937">overspending_categories()</text>
+<rect x="990" y="90" width="230" height="103" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<rect x="990" y="90" width="230" height="30" rx="6" fill="#1F4E79"/>
+<rect x="990" y="114" width="230" height="6" fill="#1F4E79"/>
+<text x="1105" y="110" text-anchor="middle" font-size="14" fill="#FFFFFF" font-weight="bold">Expense</text>
+<text x="1000" y="136" text-anchor="start" font-size="11" fill="#1F2937">expense_id · category · description</text>
+<text x="1000" y="151" text-anchor="start" font-size="11" fill="#1F2937">amount: float · date</text>
+<line x1="990" y1="164" x2="1220" y2="164" stroke="#1F4E79" stroke-width="1"/>
+<text x="1000" y="180" text-anchor="start" font-size="11" fill="#1F2937">new(...) · from_dict(data) · to_dict()</text>
+<rect x="640" y="340" width="145" height="64" rx="6" fill="#EAF0F6" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="712" y="366" text-anchor="middle" font-size="12" fill="#1F4E79" font-weight="bold">HomeKitchenBudget</text>
+<text x="712" y="388" text-anchor="middle" font-size="11" fill="#1F2937">DEFAULT_CATEGORIES (11)</text>
+<rect x="805" y="340" width="155" height="64" rx="6" fill="#EAF0F6" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="882" y="366" text-anchor="middle" font-size="12" fill="#1F4E79" font-weight="bold">PersonalFinanceBudget</text>
+<text x="882" y="388" text-anchor="middle" font-size="11" fill="#1F2937">DEFAULT_CATEGORIES (11)</text>
+<line x1="712" y1="340" x2="712" y2="283" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#tri)"/>
+<line x1="882" y1="340" x2="882" y2="283" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#tri)"/>
+<rect x="20" y="440" width="270" height="133" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<rect x="20" y="440" width="270" height="30" rx="6" fill="#1F4E79"/>
+<rect x="20" y="464" width="270" height="6" fill="#1F4E79"/>
+<text x="155" y="460" text-anchor="middle" font-size="14" fill="#FFFFFF" font-weight="bold">TripCalculator</text>
+<text x="30" y="486" text-anchor="start" font-size="11" fill="#1F2937">TRANSPORT_MULTIPLIERS</text>
+<text x="30" y="501" text-anchor="start" font-size="11" fill="#1F2937">ACCOMMODATION_MULTIPLIERS</text>
+<text x="30" y="516" text-anchor="start" font-size="11" fill="#1F2937">EMERGENCY_ALLOWANCE_PCT = 5.0</text>
+<line x1="20" y1="529" x2="290" y2="529" stroke="#1F4E79" stroke-width="1"/>
+<text x="30" y="545" text-anchor="start" font-size="11" fill="#1F2937">calculate(destination, travellers,</text>
+<text x="30" y="560" text-anchor="start" font-size="11" fill="#1F2937">  days, nights, travel_category, …)</text>
+<rect x="315" y="440" width="270" height="118" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<rect x="315" y="440" width="270" height="30" rx="6" fill="#1F4E79"/>
+<rect x="315" y="464" width="270" height="6" fill="#1F4E79"/>
+<text x="450" y="460" text-anchor="middle" font-size="14" fill="#FFFFFF" font-weight="bold">FeasibilityChecker</text>
+<text x="325" y="486" text-anchor="start" font-size="11" fill="#1F2937">—</text>
+<line x1="315" y1="499" x2="585" y2="499" stroke="#1F4E79" stroke-width="1"/>
+<text x="325" y="515" text-anchor="start" font-size="11" fill="#1F2937">check(total_cost, budget)</text>
+<text x="325" y="530" text-anchor="start" font-size="11" fill="#1F2937">remaining(total_cost, budget)</text>
+<text x="325" y="545" text-anchor="start" font-size="11" fill="#1F2937">shortage(total_cost, budget)</text>
+<rect x="610" y="440" width="300" height="163" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<rect x="610" y="440" width="300" height="30" rx="6" fill="#1F4E79"/>
+<rect x="610" y="464" width="300" height="6" fill="#1F4E79"/>
+<text x="760" y="460" text-anchor="middle" font-size="14" fill="#FFFFFF" font-weight="bold">TripOptimizer</text>
+<text x="620" y="486" text-anchor="start" font-size="11" fill="#1F2937">_CHEAPER_COMBOS</text>
+<line x1="610" y1="499" x2="910" y2="499" stroke="#1F4E79" stroke-width="1"/>
+<text x="620" y="515" text-anchor="start" font-size="11" fill="#1F2937">suggest_alternatives(…)</text>
+<text x="620" y="530" text-anchor="start" font-size="11" fill="#1F2937">suggest_budget_increase(…)</text>
+<text x="620" y="545" text-anchor="start" font-size="11" fill="#1F2937">suggest_fewer_travellers(…)</text>
+<text x="620" y="560" text-anchor="start" font-size="11" fill="#1F2937">suggest_shorter_trip(…)</text>
+<text x="620" y="575" text-anchor="start" font-size="11" fill="#1F2937">suggest_other_destinations(…)</text>
+<text x="620" y="590" text-anchor="start" font-size="11" fill="#1F2937">suggest_cheaper_preferences(…)</text>
+<rect x="935" y="440" width="285" height="178" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<rect x="935" y="440" width="285" height="30" rx="6" fill="#1F4E79"/>
+<rect x="935" y="464" width="285" height="6" fill="#1F4E79"/>
+<text x="1077" y="460" text-anchor="middle" font-size="14" fill="#FFFFFF" font-weight="bold">TripPlanner</text>
+<text x="945" y="486" text-anchor="start" font-size="11" fill="#1F2937">data_manager · calculator</text>
+<text x="945" y="501" text-anchor="start" font-size="11" fill="#1F2937">feasibility_checker · optimizer</text>
+<line x1="935" y1="514" x2="1220" y2="514" stroke="#1F4E79" stroke-width="1"/>
+<text x="945" y="530" text-anchor="start" font-size="11" fill="#1F2937">create_plan(…) · recalculate(plan)</text>
+<text x="945" y="545" text-anchor="start" font-size="11" fill="#1F2937">preview_changes(plan, **changes)</text>
+<text x="945" y="560" text-anchor="start" font-size="11" fill="#1F2937">confirm_changes(plan, preview)</text>
+<text x="945" y="575" text-anchor="start" font-size="11" fill="#1F2937">cancel_changes(preview)</text>
+<text x="945" y="590" text-anchor="start" font-size="11" fill="#1F2937">confirm_plan(plan) · get_confirmed_plans()</text>
+<text x="945" y="605" text-anchor="start" font-size="11" fill="#1F2937">generate_itinerary(plan)</text>
+<rect x="20" y="680" width="300" height="208" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<rect x="20" y="680" width="300" height="30" rx="6" fill="#1F4E79"/>
+<rect x="20" y="704" width="300" height="6" fill="#1F4E79"/>
+<text x="170" y="700" text-anchor="middle" font-size="14" fill="#FFFFFF" font-weight="bold">BudgetManager</text>
+<text x="30" y="726" text-anchor="start" font-size="11" fill="#1F2937">data_manager · budgets: list</text>
+<text x="30" y="741" text-anchor="start" font-size="11" fill="#1F2937">recent_activity: deque(maxlen=20)</text>
+<line x1="20" y1="754" x2="320" y2="754" stroke="#1F4E79" stroke-width="1"/>
+<text x="30" y="770" text-anchor="start" font-size="11" fill="#1F2937">create_budget(month, type, total, …)</text>
+<text x="30" y="785" text-anchor="start" font-size="11" fill="#1F2937">add_category() · update_category()</text>
+<text x="30" y="800" text-anchor="start" font-size="11" fill="#1F2937">remove_category() · set_planned()</text>
+<text x="30" y="815" text-anchor="start" font-size="11" fill="#1F2937">add_expense() · update_expense()</text>
+<text x="30" y="830" text-anchor="start" font-size="11" fill="#1F2937">delete_expense() · delete_budget()</text>
+<text x="30" y="845" text-anchor="start" font-size="11" fill="#1F2937">expense_totals_by_category()</text>
+<text x="30" y="860" text-anchor="start" font-size="11" fill="#1F2937">expenses_grouped_by_category()</text>
+<text x="30" y="875" text-anchor="start" font-size="11" fill="#1F2937">monthly_summary(budget)</text>
+<rect x="345" y="680" width="300" height="163" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<rect x="345" y="680" width="300" height="30" rx="6" fill="#1F4E79"/>
+<rect x="345" y="704" width="300" height="6" fill="#1F4E79"/>
+<text x="495" y="700" text-anchor="middle" font-size="14" fill="#FFFFFF" font-weight="bold">DataManager</text>
+<text x="355" y="726" text-anchor="start" font-size="11" fill="#1F2937">base_dir · data_dir · reports_dir</text>
+<line x1="345" y1="739" x2="645" y2="739" stroke="#1F4E79" stroke-width="1"/>
+<text x="355" y="755" text-anchor="start" font-size="11" fill="#1F2937">load_json() · save_json()</text>
+<text x="355" y="770" text-anchor="start" font-size="11" fill="#1F2937">load_destinations() · emergency_allowance_pct()</text>
+<text x="355" y="785" text-anchor="start" font-size="11" fill="#1F2937">load_trips() · save_trips()</text>
+<text x="355" y="800" text-anchor="start" font-size="11" fill="#1F2937">load_budgets() · save_budgets()</text>
+<text x="355" y="815" text-anchor="start" font-size="11" fill="#1F2937">load_reports() · save_reports()</text>
+<text x="355" y="830" text-anchor="start" font-size="11" fill="#1F2937">load_developer_config()</text>
+<rect x="670" y="680" width="280" height="133" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<rect x="670" y="680" width="280" height="30" rx="6" fill="#1F4E79"/>
+<rect x="670" y="704" width="280" height="6" fill="#1F4E79"/>
+<text x="810" y="700" text-anchor="middle" font-size="14" fill="#FFFFFF" font-weight="bold">ReportGenerator</text>
+<text x="680" y="726" text-anchor="start" font-size="11" fill="#1F2937">data_manager · developer: dict</text>
+<line x1="670" y1="739" x2="950" y2="739" stroke="#1F4E79" stroke-width="1"/>
+<text x="680" y="755" text-anchor="start" font-size="11" fill="#1F2937">new_report_id(kind)</text>
+<text x="680" y="770" text-anchor="start" font-size="11" fill="#1F2937">trip_report_data(plan)</text>
+<text x="680" y="785" text-anchor="start" font-size="11" fill="#1F2937">budget_report_data(budget, summary)</text>
+<text x="680" y="800" text-anchor="start" font-size="11" fill="#1F2937">record_report(meta) · list_reports()</text>
+<rect x="975" y="680" width="245" height="103" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<rect x="975" y="680" width="245" height="30" rx="6" fill="#1F4E79"/>
+<rect x="975" y="704" width="245" height="6" fill="#1F4E79"/>
+<text x="1097" y="700" text-anchor="middle" font-size="14" fill="#FFFFFF" font-weight="bold">PDFGenerator</text>
+<text x="985" y="726" text-anchor="start" font-size="11" fill="#1F2937">reports_dir · developer: dict</text>
+<line x1="975" y1="739" x2="1220" y2="739" stroke="#1F4E79" stroke-width="1"/>
+<text x="985" y="755" text-anchor="start" font-size="11" fill="#1F2937">generate_trip_pdf(report_data)</text>
+<text x="985" y="770" text-anchor="start" font-size="11" fill="#1F2937">generate_budget_pdf(report_data)</text>
+<line x1="315" y1="180" x2="290" y2="180" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="5,4"/>
+<text x="302" y="168" text-anchor="middle" font-size="12" fill="#1F4E79">references 1</text>
+<line x1="940" y1="180" x2="990" y2="180" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="5,4"/>
+<text x="965" y="168" text-anchor="middle" font-size="12" fill="#1F4E79">1 contains *</text>
+<line x1="320" y1="750" x2="345" y2="750" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="5,4"/>
+<text x="332" y="738" text-anchor="middle" font-size="12" fill="#1F4E79">uses</text>
+<line x1="670" y1="750" x2="645" y2="750" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="5,4"/>
+<text x="657" y="738" text-anchor="middle" font-size="12" fill="#1F4E79">uses</text>
+<polyline points="1077,440 1077,410 465,410 465,268" fill="none" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="5,4"/>
+<text x="760" y="400" text-anchor="middle" font-size="12" fill="#1F4E79">creates</text>
+<polyline points="1077,618 1077,650 645,650 645,680" fill="none" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="5,4"/>
+<text x="860" y="640" text-anchor="middle" font-size="12" fill="#1F4E79">uses</text>
+<rect x="20" y="905" width="1200" height="44" rx="6" fill="#EAF0F6" stroke="#9DB2C8" stroke-width="1"/>
+<text x="620" y="932" text-anchor="middle" font-size="12" fill="#1F2937">TripPlanner uses TripCalculator, FeasibilityChecker, TripOptimizer and DataManager; BudgetManager and ReportGenerator use DataManager;</text>
+</svg>

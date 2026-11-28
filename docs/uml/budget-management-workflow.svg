@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1040" viewBox="0 0 1100 1040" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1F4E79"/></marker><marker id="tri" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/></marker></defs>
+<rect x="0" y="0" width="1100" height="1040" fill="#FFFFFF"/>
+<text x="550" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#1F4E79">Budget Management Workflow</text>
+<text x="550" y="56" text-anchor="middle" font-size="13" fill="#555555">Activity flow of the Monthly Budget Manager (main.py: budget_flow)</text>
+<rect x="200" y="80" width="360" height="54" rx="27" fill="#EAF0F6" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="380" y="112" text-anchor="middle" font-size="14" fill="#1F4E79" font-weight="bold">Start — Main menu → 2. Budget Manager</text>
+<line x1="380" y1="134" x2="380" y2="154" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="140" y="154" width="480" height="74" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="380" y="178" text-anchor="middle" font-size="14" fill="#1F4E79" font-weight="bold">Create a new monthly budget</text>
+<text x="380" y="200" text-anchor="middle" font-size="12.5" fill="#1F2937">month YYYY-MM · type (Home &amp; Kitchen / Personal Finance)</text>
+<text x="380" y="218" text-anchor="middle" font-size="12.5" fill="#1F2937">total amount (PKR)</text>
+<line x1="380" y1="228" x2="380" y2="248" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="140" y="248" width="480" height="64" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="380" y="272" text-anchor="middle" font-size="14" fill="#1F4E79" font-weight="bold">…or open an existing budget</text>
+<text x="380" y="294" text-anchor="middle" font-size="12.5" fill="#1F2937">list_budgets() → choose by number</text>
+<line x1="380" y1="312" x2="380" y2="332" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="140" y="332" width="480" height="74" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="380" y="356" text-anchor="middle" font-size="14" fill="#1F4E79" font-weight="bold">Budget menu — 12 options</text>
+<text x="380" y="378" text-anchor="middle" font-size="12.5" fill="#1F2937">summary · categories · expenses · report · PDF</text>
+<line x1="380" y1="406" x2="380" y2="426" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="140" y="426" width="480" height="84" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="380" y="450" text-anchor="middle" font-size="14" fill="#1F4E79" font-weight="bold">Manage categories</text>
+<text x="380" y="472" text-anchor="middle" font-size="12.5" fill="#1F2937">add / rename / remove / set planned</text>
+<text x="380" y="490" text-anchor="middle" font-size="12.5" fill="#1F2937">planned total can never exceed the budget total</text>
+<line x1="380" y1="510" x2="380" y2="530" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="140" y="530" width="480" height="84" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="380" y="554" text-anchor="middle" font-size="14" fill="#1F4E79" font-weight="bold">Manage expenses</text>
+<text x="380" y="576" text-anchor="middle" font-size="12.5" fill="#1F2937">add (unknown category auto-added) / update / delete</text>
+<text x="380" y="594" text-anchor="middle" font-size="12.5" fill="#1F2937">totals by category · grouped by category</text>
+<line x1="380" y1="614" x2="380" y2="634" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="140" y="634" width="480" height="84" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="380" y="658" text-anchor="middle" font-size="14" fill="#1F4E79" font-weight="bold">View summary</text>
+<text x="380" y="680" text-anchor="middle" font-size="12.5" fill="#1F2937">monthly_summary(): totals, remaining, savings</text>
+<text x="380" y="698" text-anchor="middle" font-size="12.5" fill="#1F2937">savings % · overspending categories</text>
+<line x1="380" y1="718" x2="380" y2="738" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="140" y="738" width="480" height="74" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="380" y="762" text-anchor="middle" font-size="14" fill="#1F4E79" font-weight="bold">Monthly financial report</text>
+<text x="380" y="784" text-anchor="middle" font-size="12.5" fill="#1F2937">summary + category table + recent activity</text>
+<line x1="380" y1="812" x2="380" y2="832" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="140" y="832" width="480" height="74" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="380" y="856" text-anchor="middle" font-size="14" fill="#1F4E79" font-weight="bold">Generate PDF report</text>
+<text x="380" y="878" text-anchor="middle" font-size="12.5" fill="#1F2937">budget_report_data() → generate_budget_pdf() → reports/*.pdf</text>
+<line x1="380" y1="906" x2="380" y2="926" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="200" y="926" width="360" height="44" rx="22" fill="#EAF0F6" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="380" y="953" text-anchor="middle" font-size="14" fill="#1F4E79" font-weight="bold">Back to main menu</text>
+<rect x="700" y="480" width="370" height="200" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="885" y="504" text-anchor="middle" font-size="14" fill="#1F4E79" font-weight="bold">Collections in use</text>
+<text x="885" y="526" text-anchor="middle" font-size="12" fill="#1F2937">services/budget_manager.py</text>
+<text x="885" y="544" text-anchor="middle" font-size="12" fill="#1F2937">Counter — expense_totals_by_category()</text>
+<text x="885" y="562" text-anchor="middle" font-size="12" fill="#1F2937">defaultdict — expenses_grouped_by_category()</text>
+<text x="885" y="580" text-anchor="middle" font-size="12" fill="#1F2937">deque(maxlen=20) — recent_activity log</text>
+<text x="885" y="598" text-anchor="middle" font-size="12" fill="#1F2937">namedtuple MonthlySummary — monthly_summary()</text>
+<line x1="620" y1="572" x2="700" y2="580" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="660" y="568" text-anchor="middle" font-size="12" fill="#1F4E79">uses</text>
+<text x="550" y="1010" text-anchor="middle" font-size="12.5" fill="#555555">Overspending is detected, never blocked: an expense may exceed its planned amount and is flagged in the summary and in the PDF.</text>
+</svg>

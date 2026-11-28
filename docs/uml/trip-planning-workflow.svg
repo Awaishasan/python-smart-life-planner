@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1160" viewBox="0 0 1100 1160" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1F4E79"/></marker><marker id="tri" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/></marker></defs>
+<rect x="0" y="0" width="1100" height="1160" fill="#FFFFFF"/>
+<text x="550" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#1F4E79">Trip Planning Workflow</text>
+<text x="550" y="56" text-anchor="middle" font-size="13" fill="#555555">Activity flow of the Pakistan Trip Planner (main.py: trip_flow)</text>
+<rect x="200" y="80" width="360" height="54" rx="27" fill="#EAF0F6" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="380" y="112" text-anchor="middle" font-size="14" fill="#1F4E79" font-weight="bold">Start — Main menu → 1. Trip Planner</text>
+<line x1="380" y1="134" x2="380" y2="154" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="140" y="154" width="480" height="74" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="380" y="178" text-anchor="middle" font-size="14" fill="#1F4E79" font-weight="bold">Enter budget and travellers</text>
+<text x="380" y="200" text-anchor="middle" font-size="12.5" fill="#1F2937">validated: budget &gt; 0 · travellers 1–20</text>
+<line x1="380" y1="228" x2="380" y2="248" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="140" y="248" width="480" height="74" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="380" y="272" text-anchor="middle" font-size="14" fill="#1F4E79" font-weight="bold">Choose destination category</text>
+<text x="380" y="294" text-anchor="middle" font-size="12.5" fill="#1F2937">Mountains / Historical Places / Lakes &amp; Nature / Any</text>
+<line x1="380" y1="322" x2="380" y2="342" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="140" y="342" width="480" height="74" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="380" y="366" text-anchor="middle" font-size="14" fill="#1F4E79" font-weight="bold">Pick destination · departure city</text>
+<text x="380" y="388" text-anchor="middle" font-size="12.5" fill="#1F2937">days 1–30 · nights 0–days · travel / transport / accommodation preference</text>
+<line x1="380" y1="416" x2="380" y2="436" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="140" y="436" width="480" height="96" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="380" y="460" text-anchor="middle" font-size="14" fill="#1F4E79" font-weight="bold">TripPlanner.create_plan()</text>
+<text x="380" y="482" text-anchor="middle" font-size="12.5" fill="#1F2937">TripCalculator.calculate() → cost breakdown</text>
+<text x="380" y="500" text-anchor="middle" font-size="12.5" fill="#1F2937">FeasibilityChecker.check() → verdict · generate_itinerary()</text>
+<line x1="380" y1="532" x2="380" y2="552" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="140" y="552" width="480" height="64" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="380" y="576" text-anchor="middle" font-size="14" fill="#1F4E79" font-weight="bold">Show cost breakdown + day-wise itinerary</text>
+<line x1="380" y1="616" x2="380" y2="636" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="140" y="636" width="480" height="84" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="380" y="660" text-anchor="middle" font-size="14" fill="#1F4E79" font-weight="bold">Trip options menu</text>
+<text x="380" y="682" text-anchor="middle" font-size="12.5" fill="#1F2937">1 Modify · 2 Breakdown · 3 Itinerary · 4 Alternatives</text>
+<text x="380" y="700" text-anchor="middle" font-size="12.5" fill="#1F2937">5 Confirm &amp; save · 6 Back</text>
+<line x1="380" y1="720" x2="380" y2="740" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)"/>
+<polygon points="380,720 540,764 380,808 220,764" fill="#FFF4D6" stroke="#B7791F" stroke-width="1.5"/>
+<text x="380" y="764" text-anchor="middle" font-size="13" fill="#1F2937" font-weight="bold">Choice?</text>
+<line x1="380" y1="808" x2="380" y2="828" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="380" y="826" text-anchor="middle" font-size="12" fill="#1F4E79">5 Confirm &amp; save</text>
+<rect x="140" y="828" width="480" height="74" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="380" y="852" text-anchor="middle" font-size="14" fill="#1F4E79" font-weight="bold">Confirm plan &amp; save</text>
+<text x="380" y="874" text-anchor="middle" font-size="12.5" fill="#1F2937">confirm_plan() → status confirmed → data/trips.json</text>
+<line x1="380" y1="902" x2="380" y2="922" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="140" y="922" width="480" height="74" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="380" y="946" text-anchor="middle" font-size="14" fill="#1F4E79" font-weight="bold">Offer PDF report</text>
+<text x="380" y="968" text-anchor="middle" font-size="12.5" fill="#1F2937">trip_report_data() → generate_trip_pdf() → reports/*.pdf</text>
+<line x1="380" y1="996" x2="380" y2="1016" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="200" y="1016" width="360" height="44" rx="22" fill="#EAF0F6" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="380" y="1043" text-anchor="middle" font-size="14" fill="#1F4E79" font-weight="bold">End</text>
+<rect x="700" y="700" width="370" height="190" rx="6" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="885" y="724" text-anchor="middle" font-size="14" fill="#1F4E79" font-weight="bold">Menu choices 1 · 4 · 6</text>
+<text x="885" y="746" text-anchor="middle" font-size="12" fill="#1F2937">1 Modify — preview_changes() → confirm_changes()</text>
+<text x="885" y="764" text-anchor="middle" font-size="12" fill="#1F2937">   or cancel_changes() (plan unchanged)</text>
+<text x="885" y="782" text-anchor="middle" font-size="12" fill="#1F2937">4 Alternatives — TripOptimizer.suggest_alternatives()</text>
+<text x="885" y="800" text-anchor="middle" font-size="12" fill="#1F2937">   apply → preview → confirm / skip</text>
+<text x="885" y="818" text-anchor="middle" font-size="12" fill="#1F2937">6 Back — unconfirmed plan is not saved</text>
+<text x="885" y="836" text-anchor="middle" font-size="12" fill="#1F2937">1 and 4 return to the Trip options menu</text>
+<line x1="540" y1="764" x2="700" y2="795" stroke="#1F4E79" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="620" y="772" text-anchor="middle" font-size="12" fill="#1F4E79">1 / 4 / 6</text>
+<text x="550" y="1140" text-anchor="middle" font-size="12.5" fill="#555555">All costs are estimates in PKR. Only a confirmed plan is saved; only a confirmed plan can get a PDF.</text>
+</svg>
