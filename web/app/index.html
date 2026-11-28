@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Life Planner — Web UI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Smart Life Planner</h1>
+  <p>Pakistan Trip Planner &amp; Monthly Budget Manager — web UI</p>
+  <p class="note">All trip costs are <strong>estimates in PKR</strong> for planning purposes only.
+  They are not guaranteed prices and may change with season, availability and provider.</p>
+</header>
+
+<nav aria-label="Main menu">
+  <button type="button" id="nav-trip" class="active">1 · Trip Planner</button>
+  <button type="button" id="nav-budget">2 · Budget Manager</button>
+  <button type="button" id="nav-reports">3 · Previous Reports</button>
+  <button type="button" id="nav-developer">4 · Developer Info</button>
+</nav>
+
+<main>
+  <!-- 1 · Trip Planner -->
+  <section id="view-trip">
+    <h2>Pakistan Trip Planner</h2>
+    <p class="note">Plan a trip inside your budget. Costs are estimates in PKR.</p>
+    <p class="alert" id="trip-modify-banner" style="display:none"></p>
+
+    <form id="trip-form" onsubmit="return false">
+      <div class="form-grid">
+        <label>Destination category
+          <select id="trip-category"></select>
+        </label>
+        <label>Destination
+          <select id="trip-destination"></select>
+        </label>
+        <label>Departure city
+          <input id="trip-departure" type="text" value="Islamabad">
+        </label>
+        <label>Your budget (PKR)
+          <input id="trip-budget" type="number" min="1" step="any" value="300000">
+        </label>
+        <label>Travellers (1–20)
+          <input id="trip-travellers" type="number" min="1" max="20" step="1" value="4">
+        </label>
+        <label>Days (1–30)
+          <input id="trip-days" type="number" min="1" max="30" step="1" value="5">
+        </label>
+        <label>Nights (0–days)
+          <input id="trip-nights" type="number" min="0" max="30" step="1" value="4">
+        </label>
+        <label>Travel category
+          <select id="trip-category-pref"></select>
+        </label>
+        <label>Transport preference
+          <select id="trip-transport"></select>
+        </label>
+        <label>Accommodation preference
+          <select id="trip-accommodation"></select>
+        </label>
+      </div>
+    </form>
+    <p class="error" id="trip-error" style="display:none"></p>
+
+    <div id="trip-result" class="card" style="display:none"></div>
+    <div id="trip-alternatives" class="card" style="display:none"></div>
+    <div id="trip-itinerary" class="card" style="display:none"></div>
+
+    <p>
+      <button type="button" id="trip-save" style="display:none">Confirm &amp; save this trip</button>
+    </p>
+    <p id="trip-modify-actions" style="display:none">
+      <button type="button" id="trip-confirm-modify">Confirm changes</button>
+      <button type="button" id="trip-cancel-modify">Cancel changes</button>
+    </p>
+  </section>
+
+  <!-- 2 · Budget Manager -->
+  <section id="view-budget" style="display:none">
+    <h2>Monthly Budget Manager</h2>
+
+    <h3>Create a new monthly budget</h3>
+    <div class="inline-form">
+      <label>Month
+        <input id="new-budget-month" type="month" value="2026-11">
+      </label>
+      <label>Type
+        <select id="new-budget-type">
+          <option>Home &amp; Kitchen</option>
+          <option>Personal Finance</option>
+        </select>
+      </label>
+      <label>Total monthly amount (PKR)
+        <input id="new-budget-total" type="number" min="1" step="any" placeholder="e.g. 150000">
+      </label>
+      <button type="button" id="create-budget-btn">Create budget</button>
+    </div>
+    <p class="error" id="budget-error" style="display:none"></p>
+
+    <h3>Your budgets</h3>
+    <div id="budget-list"></div>
+    <div id="budget-detail" class="card" style="display:none"></div>
+  </section>
+
+  <!-- 3 · Previous Reports -->
+  <section id="view-reports" style="display:none">
+    <h2>Previous Reports</h2>
+
+    <h3>Saved trips</h3>
+    <div id="saved-trips"></div>
+
+    <h3>Generated reports</h3>
+    <p class="note">Reports download as formatted .txt files in this web UI
+    (the Python app generates PDF reports).</p>
+    <div id="report-records"></div>
+  </section>
+
+  <!-- 4 · Developer Info -->
+  <section id="view-developer" style="display:none">
+    <h2>Developer Information</h2>
+    <table class="info">
+      <tbody>
+        <tr><td>Application</td><td>Smart Life Planner</td></tr>
+        <tr><td>Version</td><td>1.0.0</td></tr>
+        <tr><td>Developer</td><td>Awais Hassan</td></tr>
+        <tr><td>GitHub</td><td><a href="https://github.com/Awaishasan">Awaishasan</a></td></tr>
+        <tr><td>Email</td><td><a href="mailto:muhammadawaishassan1@gmail.com">muhammadawaishassan1@gmail.com</a></td></tr>
+      </tbody>
+    </table>
+    <p class="note">This web UI runs entirely in your browser. Trips, budgets,
+    expenses and reports are saved in this browser's local storage and never
+    leave your device.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Developed by Awais Hassan | GitHub: Awaishasan | muhammadawaishassan1@gmail.com</p>
+  <p><a href="../index.html">← Back to the project preview</a> ·
+     <a href="https://github.com/Awaishasan/python-smart-life-planner">View on GitHub</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

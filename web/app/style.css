@@ -1,0 +1,186 @@
+/* Smart Life Planner — web UI styles. Plain CSS, no dependencies. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+  color: #1f2937;
+  background: #f7f7f5;
+}
+
+header, main, footer { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+
+header { padding-top: 28px; padding-bottom: 8px; }
+header h1 { margin: 0 0 4px; font-size: 1.8rem; }
+header p { margin: 4px 0; color: #4b5563; }
+
+nav {
+  max-width: 880px;
+  margin: 12px auto 0;
+  padding: 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+nav button {
+  flex: 1 1 auto;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  color: #374151;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+nav button.active {
+  background: #14532d;
+  border-color: #14532d;
+  color: #fff;
+  font-weight: 600;
+}
+
+main { padding-top: 8px; padding-bottom: 32px; }
+section h2 { margin-top: 20px; border-bottom: 2px solid #e5e7eb; padding-bottom: 6px; }
+section h3 { margin-top: 24px; }
+section h4 { margin-top: 20px; margin-bottom: 8px; }
+
+.note { color: #6b7280; font-size: 0.92rem; }
+.alert {
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.error {
+  background: #fee2e2;
+  border: 1px solid #dc2626;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #991b1b;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+label { display: block; font-weight: 600; font-size: 0.92rem; }
+label input, label select { margin-top: 4px; }
+
+input, select {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 1rem;
+  background: #fff;
+}
+
+button {
+  padding: 10px 16px;
+  border: 1px solid #14532d;
+  border-radius: 8px;
+  background: #14532d;
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+button:hover { background: #166534; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e5e7eb; }
+th { font-size: 0.9rem; color: #4b5563; }
+td:last-child, th:last-child { text-align: right; }
+
+table.breakdown td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+table.breakdown tr.total td { font-weight: 700; border-top: 2px solid #374151; }
+
+table.info td:first-child { font-weight: 600; width: 160px; }
+table.info td:last-child { text-align: left; }
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.badge.ok { background: #dcfce7; color: #166534; }
+.badge.warn { background: #fef3c7; color: #92400e; }
+.badge.bad { background: #fee2e2; color: #991b1b; }
+
+ul.alternatives { list-style: none; padding: 0; margin: 8px 0 0; }
+ul.alternatives li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+ul.alternatives li:last-child { border-bottom: none; }
+
+details { margin-top: 8px; }
+details summary { cursor: pointer; font-weight: 600; }
+details ul { margin: 6px 0 4px 20px; }
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+  margin-top: 8px;
+}
+.inline-form label { flex: 1 1 160px; }
+.inline-form input, .inline-form select { width: 100%; }
+.inline-form button { flex: 0 0 auto; }
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.summary-cards div {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.summary-cards span { display: block; font-size: 0.85rem; color: #6b7280; }
+.summary-cards strong { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+
+tr.over td { color: #991b1b; }
+
+footer {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 16px;
+  padding-bottom: 28px;
+  color: #6b7280;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+a { color: #14532d; }
+
+@media (max-width: 600px) {
+  header h1 { font-size: 1.5rem; }
+  nav button { font-size: 0.85rem; padding: 9px 6px; }
+  th, td { font-size: 0.9rem; padding: 6px 4px; }
+  .inline-form button { width: 100%; }
+}
