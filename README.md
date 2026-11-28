@@ -855,22 +855,13 @@ python -m http.server 8000
 
 (Or open `web/index.html` directly in a browser.)
 
-### GitHub Pages — live URL: PENDING
+### GitHub Pages — live URL (verified 28 Nov 2026)
 
-The preview is **not deployed yet**, so there is no live link. To deploy
-it:
+**Live preview:** [awaishasan.github.io/python-smart-life-planner/web/](https://awaishasan.github.io/python-smart-life-planner/web/)
 
-1. Open the repository on GitHub and go to **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch `main` and folder `/ (root)`, then save.
-4. Wait for the deployment, then open the published URL and confirm
-   this page loads with its diagrams and screenshots.
-5. Only then add the verified live URL to this README.
-
-> The expected address would be
-> `https://awaishasan.github.io/python-smart-life-planner/web/` — but
-> that address is **not verified** and must not be treated as live until
-> the steps above are done and the page is confirmed reachable.
+Deployed from branch `main`, folder `/ (root)`, via Settings → Pages
+(Deploy from a branch). The page was opened and confirmed loading with
+its diagrams and screenshots on 28 Nov 2026.
 
 ---
 
@@ -880,7 +871,7 @@ it:
 - **GitHub:** [github.com/Awaishasan](https://github.com/Awaishasan)
 - **Email:** [muhammadawaishassan1@gmail.com](mailto:muhammadawaishassan1@gmail.com)
 - **Project repository:** [github.com/Awaishasan/python-smart-life-planner](https://github.com/Awaishasan/python-smart-life-planner)
-- **HTML live preview (GitHub Pages):** pending — see section L.
+- **HTML live preview (GitHub Pages):** [awaishasan.github.io/python-smart-life-planner/web/](https://awaishasan.github.io/python-smart-life-planner/web/)
 
 Developer details are kept in [`config/developer.json`](config/developer.json)
 and appear in the footer of every generated PDF report and under
