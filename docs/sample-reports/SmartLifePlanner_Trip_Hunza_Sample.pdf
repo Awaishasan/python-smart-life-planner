@@ -1,0 +1,499 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R /F3 5 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/Contents 10 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+5 0 obj
+<<
+/BaseFont /Helvetica-BoldOblique /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+6 0 obj
+<<
+/Contents 11 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+7 0 obj
+<<
+/PageMode /UseNone /Pages 9 0 R /Type /Catalog
+>>
+endobj
+8 0 obj
+<<
+/Author (\(anonymous\)) /CreationDate (D:20261128121847+05'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261128121847+05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (Smart Life Planner) /Trapped /False
+>>
+endobj
+9 0 obj
+<<
+/Count 2 /Kids [ 4 0 R 6 0 R ] /Type /Pages
+>>
+endobj
+10 0 obj
+<<
+/Length 5293
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 8 Tf 9.6 TL ET
+.333333 .333333 .333333 rg
+BT 1 0 0 1 42.51969 34.01575 Tm (Developed by Awais Hassan | GitHub: Awaishasan | muhammadawaishassan1@gmail.com) Tj T* ET
+BT 1 0 0 1 527.4039 34.01575 Tm (Page 1) Tj T* ET
+Q
+q
+1 0 0 1 57.02362 758.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 22 Tf 26 TL 143.4182 0 Td (Smart Life Planner) Tj T* -143.4182 0 Td ET
+Q
+Q
+q
+1 0 0 1 57.02362 728.5276 cm
+q
+.121569 .305882 .47451 rg
+BT 1 0 0 1 0 4 Tm /F2 15 Tf 19 TL 175.5892 0 Td (Pakistan Trip Plan) Tj T* -175.5892 0 Td ET
+Q
+Q
+q
+1 0 0 1 57.02362 707.0236 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 10 Tf 13 TL 160.5642 0 Td (Generated on 2026-11-28T12:18:47) Tj T* -160.5642 0 Td ET
+Q
+Q
+q
+1 0 0 1 57.02362 691.189 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 10 Tf 13 TL 155.5842 0 Td (Report ID: SLP-TRIP-20261128-FBD3) Tj T* -155.5842 0 Td ET
+Q
+Q
+q
+1 0 0 1 57.02362 677.0157 cm
+Q
+q
+1 0 0 1 57.02362 644.0079 cm
+q
+.121569 .305882 .47451 rg
+BT 1 0 0 1 0 3 Tm /F2 13 Tf 16 TL (Trip Details) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.02362 462.3386 cm
+q
+.917647 .941176 .964706 rg
+n 0 176 155.9055 -176 re f*
+0 0 0 rg
+BT /F2 10.5 Tf 14 TL ET
+BT 1 0 0 1 6 161.5 Tm (Destination) Tj T* ET
+BT /F1 10.5 Tf 14 TL ET
+BT 1 0 0 1 161.9055 161.5 Tm (Hunza) Tj T* ET
+BT /F2 10.5 Tf 14 TL ET
+BT 1 0 0 1 6 139.5 Tm (Departure City) Tj T* ET
+BT /F1 10.5 Tf 14 TL ET
+BT 1 0 0 1 161.9055 139.5 Tm (Islamabad) Tj T* ET
+BT /F2 10.5 Tf 14 TL ET
+BT 1 0 0 1 6 117.5 Tm (Travellers) Tj T* ET
+BT /F1 10.5 Tf 14 TL ET
+BT 1 0 0 1 161.9055 117.5 Tm (4) Tj T* ET
+BT /F2 10.5 Tf 14 TL ET
+BT 1 0 0 1 6 95.5 Tm (Days) Tj T* ET
+BT /F1 10.5 Tf 14 TL ET
+BT 1 0 0 1 161.9055 95.5 Tm (5) Tj T* ET
+BT /F2 10.5 Tf 14 TL ET
+BT 1 0 0 1 6 73.5 Tm (Nights) Tj T* ET
+BT /F1 10.5 Tf 14 TL ET
+BT 1 0 0 1 161.9055 73.5 Tm (4) Tj T* ET
+BT /F2 10.5 Tf 14 TL ET
+BT 1 0 0 1 6 51.5 Tm (Travel Category) Tj T* ET
+BT /F1 10.5 Tf 14 TL ET
+BT 1 0 0 1 161.9055 51.5 Tm (Standard) Tj T* ET
+BT /F2 10.5 Tf 14 TL ET
+BT 1 0 0 1 6 29.5 Tm (Transport Preference) Tj T* ET
+BT /F1 10.5 Tf 14 TL ET
+BT 1 0 0 1 161.9055 29.5 Tm (Standard) Tj T* ET
+BT /F2 10.5 Tf 14 TL ET
+BT 1 0 0 1 6 7.5 Tm (Accommodation Preference) Tj T* ET
+BT /F1 10.5 Tf 14 TL ET
+BT 1 0 0 1 161.9055 7.5 Tm (Standard) Tj T* ET
+q
+1 J
+1 j
+.615686 .698039 .784314 RG
+.5 w
+n 0 176 m 493.2283 176 l S
+n 0 0 m 493.2283 0 l S
+n 0 0 m 0 176 l S
+n 493.2283 0 m 493.2283 176 l S
+n 0 154 m 493.2283 154 l S
+n 0 132 m 493.2283 132 l S
+n 0 110 m 493.2283 110 l S
+n 0 88 m 493.2283 88 l S
+n 0 66 m 493.2283 66 l S
+n 0 44 m 493.2283 44 l S
+n 0 22 m 493.2283 22 l S
+n 155.9055 0 m 155.9055 176 l S
+Q
+Q
+Q
+q
+1 0 0 1 57.02362 429.3307 cm
+q
+.121569 .305882 .47451 rg
+BT 1 0 0 1 0 3 Tm /F2 13 Tf 16 TL (Cost Breakdown) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.02362 203.6614 cm
+q
+.121569 .305882 .47451 rg
+n 0 220 493.2283 -22 re f*
+1 1 1 rg
+BT /F2 10.5 Tf 14 TL ET
+BT 1 0 0 1 6 205.5 Tm (Item) Tj T* ET
+BT 1 0 0 1 447.5698 205.5 Tm (Amount) Tj T* ET
+0 0 0 rg
+BT /F1 10.5 Tf 14 TL ET
+BT 1 0 0 1 6 183.5 Tm (Transport) Tj T* ET
+BT 1 0 0 1 430.6123 183.5 Tm (PKR 72,000) Tj T* ET
+BT 1 0 0 1 6 161.5 Tm (Accommodation) Tj T* ET
+BT 1 0 0 1 430.6123 161.5 Tm (PKR 64,000) Tj T* ET
+BT 1 0 0 1 6 139.5 Tm (Food) Tj T* ET
+BT 1 0 0 1 430.6123 139.5 Tm (PKR 36,000) Tj T* ET
+BT 1 0 0 1 6 117.5 Tm (Activities) Tj T* ET
+BT 1 0 0 1 430.6123 117.5 Tm (PKR 16,000) Tj T* ET
+BT 1 0 0 1 6 95.5 Tm (Miscellaneous) Tj T* ET
+BT 1 0 0 1 436.4503 95.5 Tm (PKR 6,000) Tj T* ET
+BT 1 0 0 1 6 73.5 Tm (Subtotal) Tj T* ET
+BT 1 0 0 1 424.7743 73.5 Tm (PKR 194,000) Tj T* ET
+BT 1 0 0 1 6 51.5 Tm (Emergency Allowance \(5%\)) Tj T* ET
+BT 1 0 0 1 436.4503 51.5 Tm (PKR 9,700) Tj T* ET
+BT /F2 10.5 Tf 14 TL ET
+BT 1 0 0 1 6 29.5 Tm (Total Estimated Cost) Tj T* ET
+BT 1 0 0 1 424.1968 29.5 Tm (PKR 203,700) Tj T* ET
+BT 1 0 0 1 6 7.5 Tm (Cost per Person) Tj T* ET
+BT 1 0 0 1 430.0348 7.5 Tm (PKR 50,925) Tj T* ET
+q
+1 J
+1 j
+.615686 .698039 .784314 RG
+.5 w
+n 0 220 m 493.2283 220 l S
+n 0 0 m 493.2283 0 l S
+n 0 0 m 0 220 l S
+n 493.2283 0 m 493.2283 220 l S
+n 0 198 m 493.2283 198 l S
+n 0 176 m 493.2283 176 l S
+n 0 154 m 493.2283 154 l S
+n 0 132 m 493.2283 132 l S
+n 0 110 m 493.2283 110 l S
+n 0 88 m 493.2283 88 l S
+n 0 66 m 493.2283 66 l S
+n 0 44 m 493.2283 44 l S
+n 0 22 m 493.2283 22 l S
+n 311.811 0 m 311.811 220 l S
+Q
+Q
+Q
+q
+1 0 0 1 57.02362 170.6535 cm
+q
+.121569 .305882 .47451 rg
+BT 1 0 0 1 0 3 Tm /F2 13 Tf 16 TL (Budget Summary) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.02362 98.98425 cm
+q
+.917647 .941176 .964706 rg
+n 0 66 155.9055 -66 re f*
+0 0 0 rg
+BT /F2 10.5 Tf 14 TL ET
+BT 1 0 0 1 6 51.5 Tm (Budget) Tj T* ET
+BT /F1 10.5 Tf 14 TL ET
+BT 1 0 0 1 161.9055 51.5 Tm (PKR 300,000) Tj T* ET
+BT /F2 10.5 Tf 14 TL ET
+BT 1 0 0 1 6 29.5 Tm (Remaining / Shortage) Tj T* ET
+BT /F1 10.5 Tf 14 TL ET
+BT 1 0 0 1 161.9055 29.5 Tm (Remaining Budget: PKR 96,300) Tj T* ET
+BT /F2 10.5 Tf 14 TL ET
+BT 1 0 0 1 6 7.5 Tm (Feasibility Status) Tj T* ET
+BT /F1 10.5 Tf 14 TL ET
+BT 1 0 0 1 161.9055 7.5 Tm (Within Budget) Tj T* ET
+q
+1 J
+1 j
+.615686 .698039 .784314 RG
+.5 w
+n 0 66 m 493.2283 66 l S
+n 0 0 m 493.2283 0 l S
+n 0 0 m 0 66 l S
+n 493.2283 0 m 493.2283 66 l S
+n 0 44 m 493.2283 44 l S
+n 0 22 m 493.2283 22 l S
+n 155.9055 0 m 155.9055 66 l S
+Q
+Q
+Q
+q
+1 0 0 1 57.02362 65.97638 cm
+q
+.121569 .305882 .47451 rg
+BT 1 0 0 1 0 3 Tm /F2 13 Tf 16 TL (Day-wise Itinerary) Tj T* ET
+Q
+Q
+ 
+endstream
+endobj
+11 0 obj
+<<
+/Length 4036
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 8 Tf 9.6 TL ET
+.333333 .333333 .333333 rg
+BT 1 0 0 1 42.51969 34.01575 Tm (Developed by Awais Hassan | GitHub: Awaishasan | muhammadawaishassan1@gmail.com) Tj T* ET
+BT 1 0 0 1 527.4039 34.01575 Tm (Page 2) Tj T* ET
+Q
+q
+1 0 0 1 57.02362 770.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F3 11 Tf 14 TL (Day 1: Departure from Islamabad - arrival in Hunza) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 754.0315 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 10.5 Tf 14 TL (\177 Depart from Islamabad in the morning) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 737.1969 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 10.5 Tf 14 TL (\177 Travel to Hunza \(Gilgit-Baltistan\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 720.3622 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 10.5 Tf 14 TL (\177 Arrive in Hunza and settle in) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 703.5276 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 10.5 Tf 14 TL (\177 Check in to the hotel) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 686.6929 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 10.5 Tf 14 TL (\177 Evening leisure - explore the nearby area) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 664.189 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F3 11 Tf 14 TL (Day 2: Explore Hunza - Day 2) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 647.3543 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 10.5 Tf 14 TL (\177 Visit scenic viewpoints and enjoy the mountain views) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 630.5197 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 10.5 Tf 14 TL (\177 Go for a guided hike on nearby trails) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 613.685 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 10.5 Tf 14 TL (\177 Explore the local bazaar and shop for handicrafts) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 596.8504 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 10.5 Tf 14 TL (\177 Experience the culture and food of Gilgit-Baltistan) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 574.3465 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F3 11 Tf 14 TL (Day 3: Explore Hunza - Day 3) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 557.5118 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 10.5 Tf 14 TL (\177 Visit scenic viewpoints and enjoy the mountain views) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 540.6772 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 10.5 Tf 14 TL (\177 Go for a guided hike on nearby trails) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 523.8425 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 10.5 Tf 14 TL (\177 Explore the local bazaar and shop for handicrafts) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 507.0079 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 10.5 Tf 14 TL (\177 Experience the culture and food of Gilgit-Baltistan) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 484.5039 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F3 11 Tf 14 TL (Day 4: Explore Hunza - Day 4) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 467.6693 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 10.5 Tf 14 TL (\177 Visit scenic viewpoints and enjoy the mountain views) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 450.8346 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 10.5 Tf 14 TL (\177 Go for a guided hike on nearby trails) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 434 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 10.5 Tf 14 TL (\177 Explore the local bazaar and shop for handicrafts) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 417.1654 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 10.5 Tf 14 TL (\177 Experience the culture and food of Gilgit-Baltistan) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 394.6614 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F3 11 Tf 14 TL (Day 5: Return to Islamabad) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 377.8268 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 10.5 Tf 14 TL (\177 Check out from the hotel) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 360.9921 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 10.5 Tf 14 TL (\177 Last sightseeing around Hunza) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 344.1575 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 10.5 Tf 14 TL (\177 Return journey to Islamabad) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 301.1496 cm
+q
+.333333 .333333 .333333 rg
+BT 1 0 0 1 0 16.5 Tm /F1 9.5 Tf 13 TL (Note: All costs shown in this report are estimates based on current standard rates and are not guaranteed prices.) Tj T* (Actual costs may vary depending on season, availability and the service providers chosen.) Tj T* ET
+Q
+Q
+ 
+endstream
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000061 00000 n 
+0000000112 00000 n 
+0000000219 00000 n 
+0000000331 00000 n 
+0000000535 00000 n 
+0000000654 00000 n 
+0000000858 00000 n 
+0000000926 00000 n 
+0000001211 00000 n 
+0000001276 00000 n 
+0000006621 00000 n 
+trailer
+<<
+/ID 
+[<4c643a65b5279da0c38f5510bc98cb7c><4c643a65b5279da0c38f5510bc98cb7c>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 8 0 R
+/Root 7 0 R
+/Size 12
+>>
+startxref
+10709
+%%EOF
