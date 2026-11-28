@@ -1,449 +1,623 @@
 # Smart Life Planner
 
-A menu-driven command-line app (Python) that answers two everyday questions:
+## Pakistan Trip Planner & Monthly Budget Manager
 
-1. **"Can I afford this Pakistan trip, and if not, what can I change?"**
-2. **"Where did my monthly money go?"**
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![Tests](https://img.shields.io/badge/tests-342%20passed-brightgreen)
 
-It plans a trip inside a budget in Pakistani rupees (PKR), tells you honestly
-whether the trip fits, and suggests concrete changes when it does not. It also
-tracks a monthly budget — planned amounts against actual spending — and turns
-both into PDF reports you can keep or share.
+---
 
-All trip costs are **estimates, not guaranteed prices** — the app says so on
-screen and on every PDF. Bad input never crashes the app: every prompt is
-validated, and an invalid value is explained and asked again.
+## A. Project Title and Introduction
 
-## Features
+**Smart Life Planner** is a menu-driven Python application with two
+modules: a **Pakistan Trip Planner** that plans a trip inside your budget,
+and a **Monthly Budget Manager** that tracks a month's planned and actual
+spending.
 
-- **Pakistan Trip Planner** — 10 destinations, budget and feasibility check,
-  day-wise itinerary, cheaper alternatives when over budget, and a PDF trip
-  report.
-- **Monthly Budget Manager** — two budget types (Home & Kitchen, Personal
-  Finance), custom categories, planned vs. actual tracking, overspending
-  detection, savings, and a PDF financial report.
-- **Previous Reports** — a list of every report generated so far, with its
-  report ID and file name.
-- **Developer Information** — app name, version, developer, GitHub and email,
-  all read from `config/developer.json`.
-- **Persistent storage** — trips, budgets and report references are saved as
-  JSON in `data/`, so closing the app loses nothing.
-- **342 passing tests** (pytest) covering the calculator, optimiser, planner,
-  budget manager, validators, storage and PDF generation.
+**Purpose.** To give one simple tool for two everyday money questions:
+*"Can I afford this trip?"* and *"Where did my money go this month?"*
 
-## How it works
+**Problem it solves.** Planning a trip in Pakistan usually means guessing
+costs in your head — transport, hotel rooms, food, activities — and
+finding out too late that the trip does not fit the budget. Monthly
+spending is just as hard to track without a tool that separates what you
+*planned* to spend from what you *actually* spent. Smart Life Planner
+calculates the full estimated trip cost from real destination data, gives
+an honest feasibility verdict, suggests cheaper alternatives when the
+trip is over budget, and keeps monthly budgets, categories and expenses
+in one place with PDF reports.
 
-Run `python main.py`. The main menu is shown, and the app runs until you
-choose Exit:
+**Main objectives.**
+
+1. Calculate a complete, transparent trip cost (transport, accommodation,
+   food, activities, miscellaneous, 5% emergency allowance) from
+   destination data — no hidden or hardcoded totals.
+2. Judge feasibility honestly: Within Budget, Exactly Within Budget,
+   or Over Budget — and calculate cheaper alternatives live when the
+   trip does not fit.
+3. Let the user change any trip input, preview the recalculated plan,
+   and confirm or cancel the change.
+4. Manage monthly budgets (Home & Kitchen / Personal Finance) with
+   planned vs. actual expenses, savings and overspending detection.
+5. Persist everything in JSON and generate professional PDF reports
+   with a developer footer and page numbers on every page.
+6. Prove it all with an automated pytest suite (342 tests, all passing).
+
+> **Note on costs:** all trip costs are **estimates** based on the rates
+> in `data/destinations.json`. They are not guaranteed market prices;
+> actual costs vary by season, availability and provider.
+
+---
+
+## B. Topic Key Points
+
+- **Pakistan Trip Planning** — 10 destinations across Mountains,
+  Historical Places and Lakes & Nature, with per-person and per-room
+  cost data.
+- **Monthly Budget Management** — Home & Kitchen and Personal Finance
+  budgets with planned categories and actual expenses.
+- **Budget Optimization** — when a trip is over budget, five kinds of
+  alternatives are calculated live from the real cost model (bigger
+  budget, fewer travellers, shorter trip, another destination, cheaper
+  preferences), ranked best-first.
+- **Expense Tracking** — add, update and delete expenses; category-wise
+  totals; overspending detection; savings and savings percentage.
+- **JSON Data Persistence** — trips, budgets and the report index are
+  stored in `data/`; missing, empty or corrupt files load as safe
+  defaults instead of crashing the app.
+- **Object-Oriented Programming** — models (`Destination`, `TripPlan`,
+  `MonthlyBudget`, `Expense`), services, and inheritance
+  (`HomeKitchenBudget` / `PersonalFinanceBudget` extend `MonthlyBudget`).
+- **Python Collections** — `Counter`, `defaultdict`, `deque` and
+  `namedtuple` used meaningfully in `services/budget_manager.py`
+  (plus a `set` for destination de-duplication in `DataManager`).
+- **Exception Handling** — validators raise `ValueError` with
+  user-facing messages; the menu re-prompts instead of crashing.
+- **Automated Testing** — 342 pytest tests across 8 files, including
+  boundary cases (zero nights, exact budget, one rupee over/under).
+- **PDF Report Generation** — reportlab A4 reports for trips and
+  monthly budgets, with unique filenames and a developer footer with
+  page numbers on every page.
+
+---
+
+## C. Features
+
+### Module A — Pakistan Trip Planner
+
+- **Destination database** (`data/destinations.json`): 10 destinations
+  with estimated transport, accommodation, food, activities and
+  miscellaneous costs, plus room capacity.
+
+  | Destination | Category | Transport /person | Room /night | Food /person/day | Activities /person | Misc /person | Room capacity |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Murree | Mountains | 2,000 | 5,000 | 1,200 | 1,500 | 800 | 4 |
+  | Nathiagali | Mountains | 2,500 | 6,000 | 1,300 | 1,800 | 800 | 4 |
+  | Swat | Mountains | 4,500 | 7,000 | 1,400 | 2,500 | 1,000 | 4 |
+  | Kalam | Mountains | 6,000 | 8,000 | 1,500 | 3,000 | 1,000 | 4 |
+  | Hunza | Mountains | 12,000 | 10,000 | 1,800 | 4,000 | 1,500 | 4 |
+  | Skardu | Mountains | 15,000 | 12,000 | 2,000 | 5,000 | 1,500 | 4 |
+  | Naran | Lakes & Nature | 5,000 | 7,000 | 1,400 | 2,500 | 1,000 | 4 |
+  | Lahore | Historical Places | 3,000 | 8,000 | 1,600 | 2,000 | 800 | 4 |
+  | Islamabad | Historical Places | 2,500 | 9,000 | 1,800 | 2,000 | 800 | 4 |
+  | Fairy Meadows | Mountains | 8,000 | 9,000 | 1,600 | 3,500 | 1,200 | 3 |
+
+- **User input:** budget, travellers (1–20), destination category
+  (Mountains / Historical Places / Lakes & Nature / Any), destination,
+  departure city, days (1–30), nights (0–days), travel category and
+  transport / accommodation preference (Budget / Standard / Premium).
+- **Automatic calculation:** transport (with preference multipliers
+  1.0 / 1.5 / 2.5), rooms (`ceil(travellers / room capacity)`, at least
+  1), accommodation (multipliers 1.0 / 1.6 / 2.8), food, activities,
+  miscellaneous, 5% emergency allowance, total and per-person cost.
+- **Zero-night trips** cost zero accommodation, and the itinerary says
+  so ("Day trip — return the same evening").
+- **Feasibility:** Within Budget / Exactly Within Budget / Over Budget,
+  with remaining budget or shortage shown.
+- **Intelligent alternatives** when over budget — calculated live, never
+  hardcoded: increase the budget, fewer travellers, shorter trip, another
+  destination, cheaper transport/accommodation. The user can apply one
+  through the same preview/confirm step.
+- **Dynamic modification:** change budget, travellers, destination,
+  days, nights, preferences or departure city; the whole plan is
+  recalculated and shown as a preview; confirm applies it, cancel
+  leaves the plan unchanged.
+- **Day-wise itinerary** with activities suited to the destination's
+  category.
+- **Save and retrieve:** only confirmed plans are saved
+  (`data/trips.json`); previous confirmed trips and previous PDF reports
+  can be viewed from the main menu.
+
+### Module B — Monthly Budget Manager
+
+- **Monthly budgets** for a month (`YYYY-MM`) and a type:
+  Home & Kitchen or Personal Finance. The same month/type pair cannot
+  be created twice.
+- **11 default categories per type** (for example Grocery, Electricity,
+  Rent for Home & Kitchen; Shopping, Education, Entertainment for
+  Personal Finance) plus **custom categories**.
+- **Planned vs. actual:** set a planned amount per category; the planned
+  total can never exceed the budget total.
+- **Expense CRUD:** add, update and delete expenses. Adding an expense
+  to an unknown category auto-adds that category (planned 0).
+- **Totals and summaries:** total planned, total actual, remaining
+  balance, unallocated amount, savings and savings percentage.
+- **Overspending detection:** categories where actual spending passed
+  the planned amount are flagged in the summary and in the PDF.
+  Overspending is detected, never blocked.
+- **Previous records:** open any saved monthly budget; list previous
+  PDF reports from the main menu.
+
+### General
+
+- Menu-driven CLI: 1 Trip Planner · 2 Budget Manager ·
+  3 Previous Reports · 4 Developer Information · 5 Exit.
+- Input validation everywhere — invalid input re-prompts with a clear
+  message instead of crashing.
+- PDF reports with developer footer and page numbers on every page,
+  and unique filenames that never overwrite an existing report.
+
+---
+
+## D. Technologies Used
+
+| Technology | Version / detail | Used for |
+| --- | --- | --- |
+| Python | 3.10+ (developed and tested on Python 3.12.3) | The whole application |
+| reportlab | 4+ (tested with 5.1.2) | PDF report generation |
+| pytest | 8+ (tested with 9.2.0) | Automated testing |
+| JSON (stdlib) | — | Data persistence (`data/`) |
+| Python collections (stdlib) | `Counter`, `defaultdict`, `deque`, `namedtuple` | Budget totals, grouping, activity log, summaries |
+| Git & GitHub | — | Version control and hosting |
+
+No web framework, no database server, no other dependencies.
+`requirements.txt` contains only `pytest` and `reportlab`.
+
+---
+
+## E. Project Architecture
 
 ```
+python-smart-life-planner/
+├── main.py                 # CLI menu, prompts, display
+├── requirements.txt        # pytest, reportlab
+├── README.md
+├── requirment.md           # project requirements
+├── config/
+│   └── developer.json      # developer info (name, GitHub, email, version)
+├── models/                 # Destination, TripPlan, MonthlyBudget, Expense
+├── services/               # TripPlanner, TripCalculator, FeasibilityChecker,
+│                           # TripOptimizer, BudgetManager, ReportGenerator
+├── utils/                  # validators, calculations, data_manager
+├── pdf/
+│   └── pdf_generator.py    # reportlab PDF reports
+├── data/                   # destinations.json, trips.json, budgets.json, reports.json
+├── reports/                # generated PDFs (created at runtime)
+├── docs/
+│   ├── uml/                # 6 SVG diagrams
+│   ├── screenshots/        # PDF report screenshots
+│   └── project-documentation.md
+├── web/                    # HTML project preview (index.html, style.css, script.js)
+└── tests/                  # 342 pytest tests in 8 files
+```
+
+### Module responsibilities
+
+| Module | Responsibility |
+| --- | --- |
+| `main.py` | Menu and prompts only: `main()`, `trip_flow()`, `budget_flow()`, `view_reports()`, `developer_information()`, the `ask_*()` input helpers, `print_breakdown()`, `print_itinerary()`. No cost logic lives here. |
+| `models/destination.py` | `Destination`: one place and its estimated costs; `from_dict()` / `to_dict()`. |
+| `models/trip.py` | `TripPlan`: one trip (choices, breakdown, feasibility, itinerary, status `draft`/`confirmed`); derived properties `total_cost`, `cost_per_person`, `remaining_budget`. |
+| `models/budget.py` | `MonthlyBudget` + subclasses `HomeKitchenBudget` / `PersonalFinanceBudget` (only the default categories differ). All totals are derived, never stored. |
+| `models/expense.py` | `Expense`: one actual spending record. |
+| `services/trip_planner.py` | `TripPlanner`: list/find destinations, `create_plan()`, `recalculate()`, `preview_changes()` (builds a new plan, original untouched), `confirm_changes()` / `cancel_changes()`, `confirm_plan()`, `generate_itinerary()`. |
+| `services/trip_calculator.py` | `TripCalculator.calculate()`: the full cost breakdown, multipliers and the 5% emergency allowance. |
+| `services/feasibility_checker.py` | `FeasibilityChecker.check()` / `remaining()` / `shortage()`. |
+| `services/trip_optimizer.py` | `TripOptimizer.suggest_alternatives()` and the five single-kind methods; ranking is same destination first, then more travellers, then more days, then lower total. |
+| `services/budget_manager.py` | `BudgetManager`: budgets, categories, expenses, `monthly_summary()` (`MonthlySummary` namedtuple), `Counter` totals, `defaultdict` grouping, `deque(maxlen=20)` activity log. |
+| `services/report_generator.py` | `ReportGenerator`: report ids (`SLP-TRIP-20261128-268F`), `trip_report_data()` / `budget_report_data()`, the reports index. |
+| `utils/data_manager.py` | `DataManager`: the **only** class that touches `data/` — load/save JSON, missing/empty/corrupt files load as defaults, bad destination records are skipped. |
+| `utils/validators.py` | All input validation (`validate_travellers`, `validate_days`, `validate_nights`, `validate_month`, `validate_amount`, `validate_choice`, …). |
+| `utils/calculations.py` | Pure helpers: `rooms_needed()`, `emergency_allowance()`, `format_pkr()`, `percentage()`. |
+| `pdf/pdf_generator.py` | `PDFGenerator`: renders report-data dicts into A4 PDFs; footer with developer credit and page number on every page; unique filenames. Never imports models or services. |
+| `config/developer.json` | Developer details (app name, developer, email, GitHub username, version) — read by the app and the PDF footer. |
+
+Data flows one way: menu → services → models/utils → JSON files / PDFs.
+Full detail: [`docs/project-documentation.md`](docs/project-documentation.md).
+
+---
+
+## F. UML Diagrams
+
+All diagrams describe the **actual implemented code** — real class
+names, methods and flows. Standalone SVG versions are in
+[`docs/uml/`](docs/uml/).
+
+### Use Case Diagram
+
+```mermaid
+flowchart LR
+    User((User))
+    subgraph SLP["Smart Life Planner"]
+        UC1([Plan a Trip])
+        UC2([Calculate Trip Cost])
+        UC3([Check Budget Feasibility])
+        UC4([Get Cheaper Alternatives])
+        UC5([Modify Trip Plan])
+        UC6([Confirm & Save Trip])
+        UC7([Generate Trip PDF Report])
+        UC8([Create Monthly Budget])
+        UC9([Manage Expense Categories])
+        UC10([Add / Update / Delete Expense])
+        UC11([View Budget Summary])
+        UC12([Generate Budget PDF Report])
+        UC13([View Previous Reports])
+        UC14([View Developer Information])
+    end
+    User --> UC1
+    User --> UC2
+    User --> UC3
+    User --> UC4
+    User --> UC5
+    User --> UC6
+    User --> UC7
+    User --> UC8
+    User --> UC9
+    User --> UC10
+    User --> UC11
+    User --> UC12
+    User --> UC13
+    User --> UC14
+```
+
+### Class Diagram
+
+```mermaid
+classDiagram
+    class Destination {
+        +str name
+        +str region
+        +str category
+        +float transport_cost_per_person
+        +float accommodation_cost_per_room_per_night
+        +float food_cost_per_person_per_day
+        +float activities_cost_per_person
+        +float misc_cost_per_person
+        +int room_capacity
+        +from_dict(data)
+        +to_dict()
+    }
+    class TripPlan {
+        +str destination_name
+        +str departure_city
+        +int travellers
+        +int days
+        +int nights
+        +float budget
+        +str travel_category
+        +str transport_preference
+        +str accommodation_preference
+        +str status
+        +dict cost_breakdown
+        +str feasibility
+        +list itinerary
+        +total_cost
+        +cost_per_person
+        +remaining_budget
+        +from_dict(data)
+        +to_dict()
+    }
+    class MonthlyBudget {
+        +str budget_id
+        +str month
+        +str budget_type
+        +float total_amount
+        +dict categories_planned
+        +list expenses
+        +new(month, type, total)
+        +from_dict(data)
+        +to_dict()
+        +total_planned()
+        +total_actual()
+        +remaining_balance()
+        +savings()
+        +savings_percentage()
+        +category_summary()
+        +overspending_categories()
+    }
+    class HomeKitchenBudget {
+        +list DEFAULT_CATEGORIES
+    }
+    class PersonalFinanceBudget {
+        +list DEFAULT_CATEGORIES
+    }
+    class Expense {
+        +str expense_id
+        +str category
+        +str description
+        +float amount
+        +str date
+        +new(category, description, amount)
+        +from_dict(data)
+        +to_dict()
+    }
+    class TripCalculator {
+        +calculate(destination, travellers, days, nights, ...)
+    }
+    class FeasibilityChecker {
+        +check(total_cost, budget)
+        +remaining(total_cost, budget)
+        +shortage(total_cost, budget)
+    }
+    class TripOptimizer {
+        +suggest_alternatives(...)
+        +suggest_budget_increase(...)
+        +suggest_fewer_travellers(...)
+        +suggest_shorter_trip(...)
+        +suggest_other_destinations(...)
+        +suggest_cheaper_preferences(...)
+    }
+    class TripPlanner {
+        +create_plan(...)
+        +recalculate(plan)
+        +preview_changes(plan, changes)
+        +confirm_changes(plan, preview)
+        +cancel_changes(preview)
+        +confirm_plan(plan)
+        +generate_itinerary(plan)
+    }
+    class BudgetManager {
+        +create_budget(month, type, total)
+        +add_expense(...)
+        +update_expense(...)
+        +delete_expense(...)
+        +monthly_summary(budget)
+    }
+    class DataManager {
+        +load_json(path, default)
+        +save_json(path, data)
+        +load_destinations()
+        +load_trips()
+        +save_trips(trips)
+        +load_budgets()
+        +save_budgets(budgets)
+    }
+    class ReportGenerator {
+        +new_report_id(kind)
+        +trip_report_data(plan)
+        +budget_report_data(budget, summary)
+        +record_report(meta)
+    }
+    class PDFGenerator {
+        +generate_trip_pdf(report_data)
+        +generate_budget_pdf(report_data)
+    }
+    MonthlyBudget <|-- HomeKitchenBudget
+    MonthlyBudget <|-- PersonalFinanceBudget
+    TripPlan --> Destination : references
+    MonthlyBudget *-- Expense : contains
+    TripPlanner --> TripCalculator : uses
+    TripPlanner --> FeasibilityChecker : uses
+    TripPlanner --> TripOptimizer : uses
+    TripPlanner --> DataManager : uses
+    TripPlanner --> TripPlan : creates
+    BudgetManager --> MonthlyBudget : manages
+    BudgetManager --> DataManager : uses
+    ReportGenerator --> DataManager : uses
+```
+
+### Activity Diagram — Trip Planning
+
+```mermaid
+flowchart TD
+    A([Start — Main menu → 1. Trip Planner]) --> B[Enter budget and travellers]
+    B --> C[Choose category → pick destination]
+    C --> D[Enter departure city, days, nights, preferences]
+    D --> E[TripPlanner.create_plan]
+    E --> F[TripCalculator.calculate → breakdown]
+    F --> G[FeasibilityChecker.check → verdict]
+    G --> H[Show breakdown + itinerary]
+    H --> I[Trip options menu]
+    I --> J{Choice?}
+    J -->|1 Modify| K[preview_changes → confirm / cancel]
+    J -->|4 Alternatives| L[TripOptimizer.suggest_alternatives]
+    J -->|5 Confirm & save| M[confirm_plan → data/trips.json]
+    J -->|6 Back| N([End — plan not saved])
+    K --> I
+    L --> I
+    M --> O[Offer PDF → generate_trip_pdf]
+    O --> P([End])
+```
+
+### Activity Diagram — Monthly Budget Management
+
+```mermaid
+flowchart TD
+    A([Start — Main menu → 2. Budget Manager]) --> B[Create new budget]
+    A --> E[Open existing budget]
+    B --> C[month, type, total amount]
+    E --> D[Budget menu — 12 options]
+    C --> D
+    D --> F[Manage categories]
+    D --> G[Manage expenses]
+    D --> H[View summary]
+    D --> I[Monthly financial report]
+    D --> J[Generate PDF]
+    F --> D
+    G --> D
+    H --> D
+    I --> D
+    J --> D
+    D --> K([Back to main menu])
+```
+
+### Sequence Diagram — Trip Cost Calculation
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant M as main.py
+    participant TP as TripPlanner
+    participant TC as TripCalculator
+    participant FC as FeasibilityChecker
+    participant TO as TripOptimizer
+    participant DM as DataManager
+    participant RG as ReportGenerator
+    participant PG as PDFGenerator
+    User->>M: 1. Pakistan Trip Planner
+    M->>TP: create_plan(...)
+    TP->>TC: calculate(...)
+    TC-->>TP: return breakdown
+    TP->>FC: check(total, budget)
+    FC-->>TP: return Within / Exactly / Over Budget
+    TP->>TP: generate_itinerary()
+    TP-->>M: return TripPlan (draft)
+    alt Over Budget
+        M->>TO: suggest_alternatives(...)
+        TO-->>M: return alternatives
+    end
+    M->>TP: confirm_plan(plan)
+    TP->>DM: save_trips(trips)
+    DM-->>TP: return saved
+    M->>RG: trip_report_data(plan)
+    RG-->>M: return report_data
+    M->>PG: generate_trip_pdf(report_data)
+    PG-->>M: return PDF path
+```
+
+### SVG versions
+
+- [System architecture](docs/uml/system-architecture.svg)
+- [Trip planning workflow](docs/uml/trip-planning-workflow.svg)
+- [Budget management workflow](docs/uml/budget-management-workflow.svg)
+- [UML use case diagram](docs/uml/uml-use-case.svg)
+- [UML class diagram](docs/uml/uml-class.svg)
+- [Trip calculation sequence diagram](docs/uml/trip-calculation-sequence.svg)
+
+---
+
+## G. Installation Guide
+
+### Requirements
+
+- Python **3.10 or newer** (developed and tested on Python 3.12.3).
+- Git.
+- No other setup — destination data ships in `data/destinations.json`.
+
+### Windows (PowerShell)
+
+```powershell
+git clone https://github.com/Awaishasan/python-smart-life-planner.git
+
+cd python-smart-life-planner
+
+python -m venv venv
+
+.\venv\Scripts\Activate.ps1
+
+pip install -r requirements.txt
+
+python main.py
+```
+
+### Linux / macOS
+
+```bash
+git clone https://github.com/Awaishasan/python-smart-life-planner.git
+
+cd python-smart-life-planner
+
+python3 -m venv venv
+
+source venv/bin/activate
+
+pip install -r requirements.txt
+
+python main.py
+```
+
+### Run the tests
+
+```bash
+pytest -v
+```
+
+> **Note:** `data/trips.json`, `data/budgets.json` and `data/reports.json`
+> start empty (`[]`) and are git-ignored, so your own trips and budgets
+> are never committed. Generated PDFs go to `reports/` (also ignored).
+
+---
+
+## H. Application Screenshots and SVG Images
+
+### System architecture
+
+![System architecture](docs/uml/system-architecture.svg)
+
+### Trip planning workflow
+
+![Trip planning workflow](docs/uml/trip-planning-workflow.svg)
+
+### Budget management workflow
+
+![Budget management workflow](docs/uml/budget-management-workflow.svg)
+
+### UML use case diagram
+
+![UML use case diagram](docs/uml/uml-use-case.svg)
+
+### UML class diagram
+
+![UML class diagram](docs/uml/uml-class.svg)
+
+### Trip calculation sequence diagram
+
+![Trip calculation sequence diagram](docs/uml/trip-calculation-sequence.svg)
+
+### PDF report screenshots (real output)
+
+![Trip PDF report, first page](docs/screenshots/trip_report-1.png)
+
+*Trip PDF report — first page (Hunza trip).*
+
+![Budget PDF report, first page](docs/screenshots/budget_report-1.png)
+
+*Monthly budget PDF report — first page.*
+
+---
+
+## I. Application Output / Previous Output
+
+Real outputs captured on **28 November 2026** by running
+`python main.py`. File paths shown are from the machine where the demo
+was run; on your machine they will point at your own project folder.
+
+### Main menu
+
+```
+==============================================================
+                      Smart Life Planner
+  Plan trips across Pakistan and manage your monthly budget.
+==============================================================
+
 --- Main Menu ---
   1. Pakistan Trip Planner
   2. Monthly Budget Manager
   3. View Previous Reports
   4. Developer Information
   5. Exit
+Your choice:
 ```
 
-### Module 1 — Pakistan Trip Planner
-
-Step by step, the app asks for:
-
-1. **Budget (PKR)** — the most the trip may cost.
-2. **Travellers (1–20)** — how many people are going.
-3. **Destination type** — Mountains, Historical Places, Lakes & Nature, or Any.
-4. **Destination** — chosen by number or name from the filtered list. The 10
-   destinations in `data/destinations.json` are Murree, Nathiagali, Swat,
-   Kalam, Hunza, Skardu, Naran, Lahore, Islamabad and Fairy Meadows.
-5. **Departure city** — e.g. Islamabad.
-6. **Days (1–30)** and **nights (0–days)** — zero nights is allowed, for a
-   day trip with no hotel stay.
-7. **Travel category** — Budget, Standard or Premium (stored on the plan).
-8. **Transport preference** and **accommodation preference** — Budget,
-   Standard or Premium each; these are what change the price (see
-   [Destination cost assumptions](#destination-cost-assumptions)).
-
-The app then calculates the full cost breakdown and shows it:
-
-- Transport = per-person transport cost × transport multiplier × travellers
-- Rooms = travellers ÷ room capacity, rounded up
-- Accommodation = cost per room/night × accommodation multiplier × rooms ×
-  nights (zero nights means zero accommodation)
-- Food = per-person-per-day food cost × travellers × days
-- Activities and miscellaneous = per-person cost × travellers
-- Emergency allowance = 5% of the subtotal
-- Total, cost per person, and remaining budget (or shortage)
-
-Feasibility is one of three verdicts: **Within Budget** (total under the
-budget), **Exactly Within Budget** (total equals the budget), or **Over
-Budget** (total exceeds the budget). A day-wise itinerary is generated for the
-actual number of days and nights and the destination — day 1 is departure and
-arrival, the middle days are sightseeing and activities suited to the
-destination's category, and the last day is the return journey.
-
-After the plan is shown, a trip-options menu offers:
+### Trip planning input — invalid input is caught and re-prompted
 
 ```
-  1. Modify the plan (budget, travellers, destination, days, nights, preferences)
-  2. View cost breakdown
-  3. View itinerary
-  4. See cheaper alternatives
-  5. Confirm plan and save
-  6. Back to main menu (without saving)
+Enter your budget (PKR):   !! budget must be greater than zero, got -5000.0.
+Enter your budget (PKR):   !! budget must be a number, got 'abc'.
+Enter your budget (PKR):
 ```
 
-**Dynamic modification.** Any part of the plan — budget, travellers,
-destination, days, nights, accommodation, transport or travel category — can
-be changed without restarting. Changes are first shown as a preview with the
-fully recalculated cost; they only take effect when confirmed. A cancelled
-change never overwrites the confirmed plan.
-
-**Confirming** marks the plan confirmed and saves it to `data/trips.json`.
-Only then does the app ask *"Generate the PDF trip report?"* — a trip PDF is
-only ever made for a confirmed plan. Choosing "Back to main menu" without
-confirming discards the draft.
-
-### Module 2 — Monthly Budget Manager
-
-First choose **Create a new monthly budget** or **Open an existing monthly
-budget** (or go back). Creating a budget asks for:
-
-1. **Budget month** in `YYYY-MM` form, e.g. `2026-11`.
-2. **Budget type** — (A) Home & Kitchen or (B) Personal Finance.
-3. **Total monthly amount (PKR)**.
-
-Each type starts with its default categories, all planned at PKR 0:
-
-- **Home & Kitchen** — Grocery, Electricity, Gas, Water, Internet, Rent,
-  Kitchen Supplies, Medical, Transportation, Emergency Savings, Other.
-- **Personal Finance** — Cosmetics / Personal Care, Fitness / Gym, Health /
-  Medical, Shopping, Clothing, Food / Restaurants, Transportation, Education,
-  Entertainment, Investments / Savings, Other.
-
-**Custom categories are allowed** — adding an expense in a new category
-auto-creates that category with a planned amount of 0.
-
-Inside a budget, a 12-option menu offers:
-
-```
-  1. View summary
-  2. View category-wise breakdown
-  3. Add category
-  4. Rename category
-  5. Remove category
-  6. Set planned amount
-  7. Add expense
-  8. Update expense
-  9. Delete expense
-  10. Monthly financial report
-  11. Generate PDF report
-  12. Back
-```
-
-The rules, as implemented:
-
-- One budget per month + type — creating a second Home & Kitchen budget for
-  the same month is rejected.
-- **Planned amounts:** setting a planned amount is refused if the new total
-  planned would exceed the budget total.
-- **Expenses:** each expense records a category, a description, an amount and
-  a date (today by default). Expenses can be updated or deleted. Recording an
-  expense that pushes a category over its plan is allowed — it is reported as
-  overspending, not blocked.
-- **Renaming** a category re-labels its expenses too; **removing** a category
-  deletes only the planned entry, and its expenses keep the old label.
-- **Summary figures** are always derived from the planned amounts and the
-  expense records, never stored separately, so they cannot drift out of sync:
-  total planned, total actual, remaining balance (total − actual), savings
-  and savings %, unallocated amount (total − planned), and the list of
-  categories where actual spending passed the planned amount.
-- Every change is saved to `data/budgets.json` immediately.
-
-### Module 3 — View Previous Reports
-
-Lists every generated report (trip and budget) from `data/reports.json`:
-kind, title, report ID, file name and creation time. If no report has been
-generated yet, it says so and explains how to generate one.
-
-### Module 4 — Developer Information
-
-Prints the app name and version, developer name, GitHub username and email —
-all read from `config/developer.json`.
-
-## Recommendation / optimisation approach
-
-When a trip is over budget, "See cheaper alternatives" asks `TripOptimizer`
-for alternatives. It computes five kinds, each by **fully recalculating the
-trip cost** with the changed values:
-
-1. **Increase budget** — the minimum budget the trip actually needs (the total
-   cost) and how much extra that is.
-2. **Reduce travellers** — the largest smaller group size whose trip fits the
-   budget.
-3. **Reduce duration** — the longest shortened trip (most days first, then
-   most nights) whose cost fits the budget.
-4. **Change destination** — every other destination compared under the same
-   travellers, days, nights and preferences.
-5. **Adjust preferences** — cheaper transport/accommodation combinations
-   (Budget/Budget, Budget/Standard, Standard/Budget, cheapest first).
-
-Only alternatives whose full recalculated cost fits the budget are
-recommended. They are ranked deterministically: **same destination first,
-then more travellers, then more days, then lower total cost** — so the
-suggestion closest to the original plan comes first.
-
-## Folder structure
-
-```
-.
-├── .gitignore
-├── README.md
-├── config/
-│   └── developer.json
-├── data/
-│   ├── budgets.json
-│   ├── destinations.json
-│   ├── reports.json
-│   └── trips.json
-├── docs/
-│   └── screenshots/
-│       ├── budget_report-1.png
-│       └── trip_report-1.png
-├── main.py
-├── models/
-│   ├── __init__.py
-│   ├── budget.py
-│   ├── destination.py
-│   ├── expense.py
-│   └── trip.py
-├── pdf/
-│   ├── __init__.py
-│   └── pdf_generator.py
-├── reports/
-│   └── .gitkeep
-├── requirements.txt
-├── services/
-│   ├── __init__.py
-│   ├── budget_manager.py
-│   ├── feasibility_checker.py
-│   ├── report_generator.py
-│   ├── trip_calculator.py
-│   ├── trip_optimizer.py
-│   └── trip_planner.py
-├── tests/
-│   ├── __init__.py
-│   ├── test_budget_manager.py
-│   ├── test_data_manager.py
-│   ├── test_feasibility_checker.py
-│   ├── test_pdf_generator.py
-│   ├── test_trip_calculator.py
-│   ├── test_trip_optimizer.py
-│   ├── test_trip_planner.py
-│   └── test_validators.py
-└── utils/
-    ├── __init__.py
-    ├── calculations.py
-    ├── data_manager.py
-    └── validators.py
-```
-
-`data/trips.json`, `data/budgets.json` and `data/reports.json` are runtime
-files created and updated by the app; `data/destinations.json` is the shipped
-destination catalogue. Generated PDFs land in `reports/`.
-
-## Python concepts used
-
-| Concept | Where it is used |
-|---|---|
-| Variables and types | Typed values throughout — `float` money, `int` travellers/days/nights, `str` names and months, `bool` checks; e.g. `Destination` converts costs with `float(...)` and room capacity with `int(...)`. |
-| Conditions and loops | Menu loops in `main.py` (`while True` with a numbered choice); `if/elif/else` for the three feasibility verdicts; loops over destinations, categories and expenses in the services. |
-| Functions | Pure helpers in `utils/calculations.py` (`rooms_needed`, `emergency_allowance`, `format_pkr`, `percentage`) and validators in `utils/validators.py`; each service method does one job. |
-| String handling and formatting | f-strings for all output and report text; `format_pkr()` formats amounts as `PKR 125,000`; `str.strip()`/`.lower()` normalise input; regular expressions validate months (`YYYY-MM`) and email addresses in `utils/validators.py`. |
-| Lists, dicts, sets, tuples | Lists of destinations, expenses and itinerary days; dicts for cost breakdowns, planned amounts and report data; tuples for fixed choices such as `Destination.CATEGORIES` and `MonthlyBudget.TYPES`; a set of destination names in `DataManager.load_destinations()` skips duplicate records in `destinations.json`. |
-| Comprehensions | Generator expressions for totals, e.g. `sum(e.amount for e in self.expenses if e.category == category)` in `MonthlyBudget`, and list comprehensions for category summaries and filtered destination lists. |
-| File and exception handling | `DataManager` reads/writes all JSON with `try/except`: a missing, empty or corrupt file loads as a default instead of crashing. Validators raise `ValueError` with a plain message; the menu layer in `main.py` catches it, prints the message and asks again. |
-| OOP | See [OOP classes](#oop-classes--responsibilities) below. |
-| `collections` module | See [Collections used](#collections-used--why) below. |
-| pytest | The whole `tests/` suite — see [Testing](#testing). |
-
-## OOP classes + responsibilities
-
-The design separates **models** (data), **services** (logic) and **utilities**
-(input/storage). Inheritance is used where the two budget kinds differ:
-`HomeKitchenBudget` and `PersonalFinanceBudget` both inherit from
-`MonthlyBudget` and share all of its behaviour — they differ only in their
-default categories. `BudgetManager.create_budget()` creates the right
-subclass for the chosen type, and `MonthlyBudget.from_dict()` restores a
-saved budget as the subclass it was created as. Everything else is
-composition: each model has `from_dict()` / `to_dict()` for JSON and a
-`__repr__()`, and services receive their collaborators through `__init__`.
-State lives on the object and is read or changed through its methods and
-properties (for example, `MonthlyBudget` totals are methods computed from
-planned amounts and expenses, and `TripPlan.total_cost` is a property read
-from the breakdown).
-
-| Class | File | Responsibility |
-|---|---|---|
-| `Destination` | `models/destination.py` | One destination's data: name, region, category, per-person/per-room/per-day costs, room capacity, and which transport/accommodation categories it offers. |
-| `TripPlan` | `models/trip.py` | One trip: the user's choices plus the calculated breakdown, feasibility verdict and itinerary; `draft` until confirmed. Properties expose total cost, cost per person and remaining budget. |
-| `Expense` | `models/expense.py` | One actual expense: category, description, amount and date, with a unique id. |
-| `MonthlyBudget` | `models/budget.py` | One month's budget: type, total amount, planned amounts per category and the expense records. All totals (planned, actual, remaining, savings, savings %, unallocated, overspending categories, per-category summary) are derived from those. |
-| `HomeKitchenBudget`, `PersonalFinanceBudget` | `models/budget.py` | The two budget kinds, inheriting from `MonthlyBudget`; they add only their default category lists. |
-| `TripCalculator` | `services/trip_calculator.py` | Turns a destination and the trip choices into the full cost breakdown, applying the transport/accommodation multipliers and the 5% emergency allowance. |
-| `FeasibilityChecker` | `services/feasibility_checker.py` | Compares total cost with the budget: verdict (Within / Exactly Within / Over Budget), remaining money and shortage. |
-| `TripOptimizer` | `services/trip_optimizer.py` | The five kinds of cheaper alternatives for an over-budget trip, recalculated and ranked (see above). |
-| `TripPlanner` | `services/trip_planner.py` | Builds plans, recalculates them, generates the day-wise itinerary, and handles preview → confirm / cancel of changes and confirmation + saving of plans. |
-| `BudgetManager` | `services/budget_manager.py` | Creates and manages monthly budgets, categories and expenses; enforces the rules (no duplicate month/type, planned total within the budget total) and persists every change. |
-| `ReportGenerator` | `services/report_generator.py` | Builds the plain report-data dicts for trip and budget PDFs, creates unique report IDs, and records each report in `data/reports.json`. |
-| `PDFGenerator` | `pdf/pdf_generator.py` | Renders the report-data dicts into A4 PDFs with reportlab. |
-| `DataManager` | `utils/data_manager.py` | The **only** place that touches the `data/` JSON files: destinations, trips, budgets, report references and the developer config. |
-
-Supporting modules: `utils/validators.py` (all input validation),
-`utils/calculations.py` (pure arithmetic: rooms, emergency allowance, PKR
-formatting, percentages), and `main.py` (menus, prompts and printing — no
-business logic).
-
-## Collections used + why
-
-All four live in `services/budget_manager.py`:
-
-- **`Counter`** — `expense_totals_by_category()` totals actual spending per
-  category. A counter is the natural fit: each expense just adds its amount
-  to its category's running total.
-- **`defaultdict(list)`** — `expenses_grouped_by_category()` groups the
-  expense records by category. The default empty list means a new category
-  needs no "create the list first" check.
-- **`deque(maxlen=20)`** — `recent_activity` keeps a short log of the latest
-  actions (budget created, expense added, …). The fixed length of 20 means
-  old entries drop off automatically instead of growing forever.
-- **`namedtuple` `MonthlySummary`** — `monthly_summary()` returns one
-  immutable snapshot of a budget's totals (month, type, total, planned,
-  actual, remaining, savings, savings %) that can be passed to the report
-  generator as a single value.
-
-## Destination cost assumptions
-
-Costs are **planning estimates in PKR**, stored in `data/destinations.json` —
-not guaranteed prices. The file also holds the emergency allowance (5%).
-
-- **Transport** is priced per person; **accommodation** per room per night;
-  **food** per person per day; **activities and miscellaneous** per person.
-- **Transport multipliers:** Budget 1.0, Standard 1.5, Premium 2.5.
-- **Accommodation multipliers:** Budget 1.0, Standard 1.6, Premium 2.8.
-- **Emergency allowance:** 5% of the subtotal, added to every trip.
-- **Room capacity:** 4 travellers per room for every destination except
-  Fairy Meadows, which is 3. Rooms are always rounded up (at least 1).
-
-To change a destination's prices, edit its record in
-`data/destinations.json` — no code change is needed.
-
-## Install + run
-
-Requires **Python 3.12**. `requirements.txt` contains only two packages:
-`pytest` (testing) and `reportlab` (PDF generation).
-
-```bash
-python3 -m venv venv
-venv/bin/pip install -r requirements.txt
-python main.py
-```
-
-On Windows, activate the virtual environment first, then run the app:
-
-```bash
-python -m venv venv
-.\venv\Scripts\activate
-pip install -r requirements.txt
-python main.py
-```
-
-## Testing
-
-The project uses **pytest**. From the project root, with the virtual
-environment active:
-
-```bash
-python -m pytest tests/ -q
-```
-
-Or, without activating first:
-
-```bash
-./venv/bin/python -m pytest tests/ -q
-```
-
-Result: **342 passed.**
-
-What each test file covers:
-
-- `test_trip_planner.py` — listing and finding destinations (including
-  case-insensitive lookup), creating plans, preview/confirm/cancel of changes,
-  and itinerary generation; uses a temporary data directory seeded with three
-  destinations.
-- `test_trip_calculator.py` — exact hand-computed totals for a reference
-  destination, all breakdown keys, the 5% emergency allowance, zero nights
-  giving zero accommodation, Budget/Standard/Premium totals, and the
-  multiplier tables.
-- `test_feasibility_checker.py` — the three verdicts, remaining balance and
-  shortage, including boundary cases (one rupee under, exactly equal).
-- `test_trip_optimizer.py` — all five alternative types, including the cases
-  where no alternative fits and the ranking order.
-- `test_budget_manager.py` — creating budgets (defaults, duplicates, invalid
-  months), categories (add/rename/remove, planned-total limit), expenses
-  (add/update/delete) and the summary figures.
-- `test_validators.py` — travellers, days and nights limits, positive and
-  non-negative amounts, month format, choices and non-empty text.
-- `test_data_manager.py` — JSON loading/saving, including missing, empty and
-  corrupt files returning defaults, and loading destinations, trips, budgets
-  and the developer config.
-- `test_pdf_generator.py` — report-ID format, trip and budget report-data
-  contents, recording/listing reports, and generating real PDFs (checked for
-  title, destination, developer info and unique filenames).
-
-All tests use temporary directories, so running them never touches the real
-`data/` files.
-
-## PDF generation
-
-PDFs are built with **reportlab** (A4) in two steps: `ReportGenerator` builds
-a plain data dict (and a unique report ID), and `PDFGenerator` renders it.
-Every page carries a footer with the developer info from
-`config/developer.json` — `Developed by <name> | GitHub: <username> | <email>`
-on the left and the page number on the right.
-
-**Filenames are unique and never overwritten.** A trip report is named
-`SmartLifePlanner_Trip_SLP-TRIP-YYYYMMDD-XXXX.pdf` and a budget report
-`SmartLifePlanner_Budget_SLP-BUDGET-YYYYMMDD-XXXX.pdf`, where `XXXX` is a
-random 4-character code. If a file with that name already exists, a `-2`,
-`-3`, … suffix is added. Files are saved in `reports/`, and each report is
-recorded in `data/reports.json` so it appears under View Previous Reports.
-
-**Trip PDF** — generated only after the plan is confirmed in the app (the app
-asks *"Generate the PDF trip report?"* after confirmation). Contents: the
-app heading and "Pakistan Trip Plan" title, generation date and unique report
-ID, destination, departure city, travellers, days and nights, transport and
-accommodation preferences, the full cost breakdown, total and cost per
-person, budget with remaining amount or shortage, feasibility status, the
-day-wise itinerary, and the note that all costs are estimates, not guaranteed
-prices.
-
-**Budget PDF** — generated from a saved monthly budget (menu option 11).
-Contents: the app heading and "Monthly Financial Report" title, month, report
-date and unique report ID, budget type and total amount, the category-wise
-table (planned / actual / difference per category), totals, remaining balance,
-savings and savings %, overspending categories, and the unallocated amount.
-
-## Sample outputs
-
-### Trip demo — Hunza, 4 travellers, 5 days, 4 nights, Standard, budget PKR 300,000
-
-Reproduce it with:
-
-```bash
-printf '1\n300000\n4\n1\n5\nIslamabad\n5\n4\n2\n2\n2\n5\ny\n6\n5\n' | python main.py
-```
-
-Cost breakdown shown by the app:
+### Trip cost breakdown — Hunza, 4 travellers, 5 days, 4 nights, all Standard
 
 ```
 Destination: Hunza (Islamabad -> Hunza)
@@ -460,29 +634,81 @@ Transport: Standard | Accommodation: Standard
   TOTAL ESTIMATED COST       PKR 203,700
 --------------------------------------------------------------
   Cost per person: PKR 50,925 | Rooms needed: 1
-  Budget: PKR 300,000
-  Remaining budget: PKR 96,300
-  Feasibility: Within Budget
+  Budget: PKR 100,000
+  SHORTAGE: PKR 103,700 over budget
+  Feasibility: Over Budget
   Note: all costs are estimates, not guaranteed prices.
 ```
 
-Total PKR 203,700, cost per person PKR 50,925, remaining PKR 96,300 —
-Within Budget.
+### Budget feasibility result and alternative recommendations
 
-![Sample trip report, Hunza](docs/screenshots/trip_report-1.png)
+With a PKR 100,000 budget the same trip is **Over Budget**, and the
+optimiser suggests three fitting alternatives:
 
-### Budget demo — 2026-11, Home & Kitchen, total PKR 150,000
-
-Reproduce it with:
-
-```bash
-printf '2\n1\n2026-11\n1\n150000\n6\n1\n40000\n7\nGrocery\nWeekly groceries\n12000\n7\nElectricity\nNovember bill\n8500\n1\n11\n12\n3\n5\n' | python main.py
+```
+--- Cheaper alternatives (all fit the budget) ---
+  1. [increase_budget] Increase budget to PKR 203,700 (add PKR 103,700) - total PKR 203,700, remaining PKR 0
+  2. [change_destination] Visit Murree instead of Hunza - total PKR 81,060 - total PKR 81,060, remaining PKR 18,940
+  3. [change_destination] Visit Nathiagali instead of Hunza - total PKR 94,290 - total PKR 94,290, remaining PKR 5,710
 ```
 
-(On Windows use `py main.py` with the same typed input.)
+Changing the budget to PKR 250,000 and previewing gives a
+**Within Budget** plan — and cancelling leaves the plan unchanged:
 
-The demo sets a planned PKR 40,000 for Grocery, then records two expenses —
-Grocery PKR 12,000 and Electricity PKR 8,500. The summary shown by the app:
+```
+--- Preview of the changed plan ---
+  Budget: PKR 250,000
+  Remaining budget: PKR 46,300
+  Feasibility: Within Budget
+Confirm these changes? (y/n): Changes cancelled. The plan is unchanged.
+```
+
+(The preview shows the full breakdown, identical to the one above
+except for the budget, remaining amount and feasibility.)
+
+With a PKR 300,000 budget the same trip is **Within Budget**
+(remaining PKR 96,300) and can be confirmed:
+
+```
+Plan confirmed and saved. Status: confirmed.
+Generate the PDF trip report? (y/n): PDF saved: /home/hatch/workspace/goals/smart-life-planner-final-project/files/smart-life-planner/python-smart-life-planner/reports/SmartLifePlanner_Trip_SLP-TRIP-20261128-268F.pdf
+```
+
+### Day-wise itinerary (same Hunza trip)
+
+```
+--- Day-wise Itinerary: Hunza (5 days, 4 nights) ---
+Day 1: Departure from Islamabad - arrival in Hunza
+  - Depart from Islamabad in the morning
+  - Travel to Hunza (Gilgit-Baltistan)
+  - Arrive in Hunza and settle in
+  - Check in to the hotel
+  - Evening leisure - explore the nearby area
+Day 2: Explore Hunza - Day 2
+  - Visit scenic viewpoints and enjoy the mountain views
+  - Go for a guided hike on nearby trails
+  - Explore the local bazaar and shop for handicrafts
+  - Experience the culture and food of Gilgit-Baltistan
+Day 3: Explore Hunza - Day 3
+  - Visit scenic viewpoints and enjoy the mountain views
+  - Go for a guided hike on nearby trails
+  - Explore the local bazaar and shop for handicrafts
+  - Experience the culture and food of Gilgit-Baltistan
+Day 4: Explore Hunza - Day 4
+  - Visit scenic viewpoints and enjoy the mountain views
+  - Go for a guided hike on nearby trails
+  - Explore the local bazaar and shop for handicrafts
+  - Experience the culture and food of Gilgit-Baltistan
+Day 5: Return to Islamabad
+  - Check out from the hotel
+  - Last sightseeing around Hunza
+  - Return journey to Islamabad
+```
+
+### Monthly budget summary and expense output
+
+Home & Kitchen budget for 2026-11, total PKR 150,000; Grocery planned
+PKR 40,000; expenses: Electricity PKR 15,000, Grocery PKR 5,500.
 
 ```
 --- 2026-11 | Home & Kitchen ---
@@ -495,43 +721,200 @@ Grocery PKR 12,000 and Electricity PKR 8,500. The summary shown by the app:
   Overspending in: Electricity
 ```
 
-Electricity is flagged as overspending because it has no planned amount
-(PKR 0) and PKR 8,500 was spent on it.
+### PDF generation confirmation
 
-![Sample monthly budget report, 2026-11](docs/screenshots/budget_report-1.png)
-
-## Developer configuration
-
-`config/developer.json` holds the identity shown in the app and in every PDF:
-
-```json
-{
-  "app_name": "Smart Life Planner",
-  "developer_name": "Awais Hassan",
-  "email": "muhammadawaishassan1@gmail.com",
-  "github_username": "Awaishasan",
-  "version": "1.0.0"
-}
+```
+PDF saved: /home/hatch/workspace/goals/smart-life-planner-final-project/files/smart-life-planner/python-smart-life-planner/reports/SmartLifePlanner_Budget_SLP-BUDGET-20261128-AA4D.pdf
 ```
 
-The **Developer Information** menu (option 4) and the **footer on every PDF
-page** read from this file. To change the name, GitHub username or email
-shown in reports, edit this file — no code change is needed. If the file is
-missing or invalid, the app falls back to empty values rather than crashing.
+### Previous reports and developer information
 
-## Notes / limitations
+```
+==============================================================
+Previous Reports
+==============================================================
+  1. [trip] Pakistan Trip Plan - Hunza
+      Report ID: SLP-TRIP-20261128-268F | File: SmartLifePlanner_Trip_SLP-TRIP-20261128-268F.pdf | Created: 2026-11-28T06:10:59
 
-- **Costs are estimates.** Transport, accommodation, food, activities and
-  miscellaneous prices in `data/destinations.json` are planning figures in
-  PKR. Real prices vary by season, operator and availability — check before
-  booking.
-- **Maxima:** 20 travellers per trip, 30 days, and nights from 0 up to the
-  number of days. The app rejects values outside these ranges and asks again.
-- **Trip PDFs only after confirmation.** A draft plan cannot be turned into a
-  PDF; confirm the plan first, then answer "y" when the app offers the report.
-- **Do not commit generated reports or personal records.** `.gitignore`
-  already excludes `data/trips.json`, `data/budgets.json`,
-  `data/reports.json` and `reports/*.pdf` — your saved trips, budgets and
-  generated PDFs stay on your machine and out of version control.
-- **No network access.** The app works fully offline; the only files it reads
-  are the local JSON files under `data/` and `config/`.
+==============================================================
+Developer Information
+==============================================================
+  App:       Smart Life Planner v1.0.0
+  Developer: Awais Hassan
+  GitHub:    Awaishasan
+  Email:     muhammadawaishassan1@gmail.com
+```
+
+---
+
+## J. Test Cases Along With Results
+
+Test command (from the project root, with the virtual environment
+activated):
+
+```bash
+pytest -v
+```
+
+**Actual result — run on 28 November 2026, Python 3.12.3:**
+
+| | |
+| --- | --- |
+| Total tests | **342** |
+| Passed | **342** |
+| Failed | **0** |
+| Skipped | **0** |
+| Time | 0.91 s |
+
+### Test-case table
+
+Every row maps to real test functions in `tests/`. Status is the
+result of the actual pytest run above — nothing here is claimed
+without being executed.
+
+| Test ID | Test Scenario | Expected Result | Actual Result | Status |
+| --- | --- | --- | --- | --- |
+| T01 | Valid trip input | `create_plan()` returns a draft plan with cost breakdown, feasibility verdict and itinerary | Draft plan created; breakdown, feasibility and itinerary all present (`test_create_plan_computes_breakdown_feasibility_itinerary`) | ✅ Passed |
+| T02 | Invalid destination | Unknown destination is rejected (no plan, clear error) | `find_destination("Atlantis")` returns `None`; `recalculate()` raises `ValueError` (`test_find_destination_unknown_returns_none`, `test_recalculate_invalid_destination_raises`) | ✅ Passed |
+| T03 | Negative budget | Negative budget is rejected | `validate_positive_number(-5000)` raises `ValueError`; the CLI re-prompts: `!! budget must be greater than zero, got -5000.0.` (`test_validate_positive_number_invalid`) | ✅ Passed |
+| T04 | Zero travellers | Zero travellers is rejected | `validate_travellers(0)` raises `ValueError` (`test_validate_travellers_invalid`, `test_create_plan_invalid_travellers_raises`) | ✅ Passed |
+| T05 | Zero nights | Accommodation is PKR 0 and the itinerary has no overnight wording | Accommodation `0.0` for 0 nights; itinerary says "Day trip — return the same evening" (`test_zero_nights_gives_zero_accommodation`, `test_itinerary_zero_nights_has_no_overnight_wording`) | ✅ Passed |
+| T06 | Exact budget match | Total equal to budget is "Exactly Within Budget" | `check(100000, 100000)` returns `"Exactly Within Budget"` (`test_exactly_within_budget`) | ✅ Passed |
+| T07 | Over-budget trip | Total above budget is "Over Budget" with the shortage shown | Hunza 4 travellers, 5 days, 4 nights = PKR 203,700 vs PKR 100,000 budget → `"Over Budget"`, shortage PKR 103,700 (`test_over_budget`, `test_create_plan_over_budget_feasibility`) | ✅ Passed |
+| T08 | Trip optimization | Fitting alternatives are suggested, ranked best-first | Alternatives: increase budget to PKR 203,700; Murree PKR 81,060; Nathiagali PKR 94,290 (`test_suggest_alternatives_nathiagali_case_contents`, `test_increase_budget_for_hunza`) | ✅ Passed |
+| T09 | Dynamic trip modification | Changing an input recalculates the whole plan; confirming applies it | Preview with budget PKR 250,000 recalculates to Within Budget, remaining PKR 46,300; `confirm_changes()` applies the preview (`test_preview_changes_recalculates_total`, `test_confirm_changes_applies_preview_values`) | ✅ Passed |
+| T10 | Cancelled modification | Cancelling leaves the plan unchanged | `cancel_changes()` returns `None` and the original plan is untouched (`test_cancel_changes_returns_none_and_plan_unchanged`) | ✅ Passed |
+| T11 | JSON save and load | Trips and budgets round-trip through JSON unchanged | Save then load returns equal records (`test_trips_save_load_roundtrip`, `test_budgets_save_load_roundtrip`, `test_save_json_roundtrip_and_creates_parent_dirs`) | ✅ Passed |
+| T12 | Expense addition | Adding an expense records it and updates totals | Expense recorded; total actual increases by the amount (`test_add_expense_returns_expense_and_updates_totals`) | ✅ Passed |
+| T13 | Expense update | Updating changes only the given fields | Amount/description/category update correctly (`test_update_expense_changes_amount_and_description`, `test_update_expense_can_change_category`) | ✅ Passed |
+| T14 | Expense deletion | Deleting removes the expense; deleting again reports not found | First delete returns `True`, second returns `False` (`test_delete_expense_true_then_false`) | ✅ Passed |
+| T15 | Overspending detection | A category over its plan is flagged | Electricity (planned PKR 0, actual PKR 15,000) appears in `overspending_categories()` (`test_overspending_categories`) | ✅ Passed |
+| T16 | Monthly savings calculation | Savings and savings % are computed from totals | Savings PKR 129,500 (86.3%) for the 2026-11 example (`test_totals_savings_and_percentage_math`, `test_monthly_summary_values`) | ✅ Passed |
+| T17 | PDF generation | Trip and budget PDFs are created with unique names and a footer on every page | PDF files created; second generation gets a unique filename; footer text present on every page (`test_generate_trip_pdf_creates_file`, `test_generate_budget_pdf_creates_file`, `test_trip_pdf_footer_on_every_page`, `test_budget_pdf_footer_on_every_page`) | ✅ Passed |
+| T18 | Invalid input handling | Non-numeric and out-of-range input is rejected with a clear message | `'abc'` as a budget gives `!! budget must be a number`; invalid month/choice raise `ValueError` (`test_parse_float_input_invalid`, `test_validate_month_invalid`, `test_validate_choice_invalid`) | ✅ Passed |
+
+### Tests per file
+
+| File | Test functions | Covers |
+| --- | --- | --- |
+| `tests/test_trip_planner.py` | 27 | Plan creation, preview/confirm/cancel, itinerary, confirmed-plan storage |
+| `tests/test_trip_calculator.py` | 22 | Exact cost values, multipliers, zero nights, rooms, invalid inputs |
+| `tests/test_feasibility_checker.py` | 10 | Within / Exactly / Over Budget, remaining, shortage, boundaries |
+| `tests/test_trip_optimizer.py` | 18 | All five alternative kinds, ranking, no-fit cases |
+| `tests/test_budget_manager.py` | 45 | Budget CRUD, categories, expenses, totals, savings, overspending, collections use |
+| `tests/test_validators.py` | 26 | Every validator, valid and invalid values |
+| `tests/test_data_manager.py` | 28 | JSON round-trips, missing/empty/corrupt files, bad records |
+| `tests/test_pdf_generator.py` | 19 | PDF creation, unique filenames, footer on every page, content checks |
+
+The counts above are test functions per file. Several tests are
+parametrized, so one function covers many cases and the suite runs
+**342 cases in total**.
+
+---
+
+## K. PDF Reports
+
+| Report | When it is generated | File | Contents |
+| --- | --- | --- | --- |
+| Trip report | After a trip plan is confirmed, if the user says yes | `reports/SmartLifePlanner_Trip_SLP-TRIP-<date>-<code>.pdf` | Trip details, cost breakdown, budget summary (remaining / shortage, feasibility), day-wise itinerary, estimate disclaimer |
+| Budget report | Budget menu, option 11 | `reports/SmartLifePlanner_Budget_SLP-BUDGET-<date>-<code>.pdf` | Budget overview, category-wise planned/actual/difference table, summary (totals, remaining, savings, savings %, unallocated), overspending list |
+
+- **Storage location:** `reports/` in the project folder (created at
+  runtime; git-ignored, so reports are never committed).
+- **Report ids** look like `SLP-TRIP-20261128-268F` (kind, date, random
+  code) and are recorded in `data/reports.json`, which powers main-menu
+  option 3, Previous Reports.
+- **Unique filenames:** generating the same report twice never
+  overwrites the first file (the second gets `-2`, `-3`, …).
+- **Footer on every page:** `Developed by Awais Hassan | GitHub:
+  Awaishasan | muhammadawaishassan1@gmail.com` on the left,
+  `Page N` on the right.
+- **Screenshots:** [`docs/screenshots/trip_report-1.png`](docs/screenshots/trip_report-1.png)
+  and [`docs/screenshots/budget_report-1.png`](docs/screenshots/budget_report-1.png)
+  are the first pages of reports generated by the application.
+
+---
+
+## L. HTML Preview
+
+A static project preview page lives in [`web/`](web/):
+
+- `web/index.html` — introduction, features, tech stack, architecture,
+  diagrams, screenshots, real application outputs, installation,
+  developer information and the GitHub repository link.
+- `web/style.css` — responsive, mobile-friendly styling.
+- `web/script.js` — output tabs, copy buttons for install commands,
+  mobile navigation toggle.
+
+**Local preview:**
+
+```bash
+python -m http.server 8000
+# then open http://localhost:8000/web/index.html
+```
+
+(Or open `web/index.html` directly in a browser.)
+
+### GitHub Pages — live URL: PENDING
+
+The preview is **not deployed yet**, so there is no live link. To deploy
+it:
+
+1. Open the repository on GitHub and go to **Settings → Pages**.
+2. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Select branch `main` and folder `/ (root)`, then save.
+4. Wait for the deployment, then open the published URL and confirm
+   this page loads with its diagrams and screenshots.
+5. Only then add the verified live URL to this README.
+
+> The expected address would be
+> `https://awaishasan.github.io/python-smart-life-planner/web/` — but
+> that address is **not verified** and must not be treated as live until
+> the steps above are done and the page is confirmed reachable.
+
+---
+
+## M. Developer Information
+
+- **Developer:** Awais Hassan
+- **GitHub:** [github.com/Awaishasan](https://github.com/Awaishasan)
+- **Email:** [muhammadawaishassan1@gmail.com](mailto:muhammadawaishassan1@gmail.com)
+- **Project repository:** [github.com/Awaishasan/python-smart-life-planner](https://github.com/Awaishasan/python-smart-life-planner)
+- **HTML live preview (GitHub Pages):** pending — see section L.
+
+Developer details are kept in [`config/developer.json`](config/developer.json)
+and appear in the footer of every generated PDF report and under
+main-menu option 4, Developer Information.
+
+---
+
+## N. Future Improvements
+
+Realistic next steps — **none of these are implemented yet**:
+
+- Live price data for destinations instead of the static rates in
+  `data/destinations.json`.
+- Multi-currency support (costs are PKR only today).
+- Trip history search and filters (by destination, month, budget).
+- Recurring monthly budgets (copy last month's plan into a new month).
+- Charts in the PDF reports (category spending bars, trip cost split).
+- CSV / Excel export for budgets and trips.
+- A web interface built on the existing services (the `web/` folder
+  currently holds only a static preview page).
+- Reminders for upcoming trips and monthly budget reviews.
+- Backup / export of all data as a single archive.
+
+---
+
+## O. License
+
+This project is shared **without a license**. That means all rights are
+reserved by default: you may view the code, but reuse, modification and
+redistribution require the author's permission. A license will be added
+only if the author chooses one.
+
+---
+
+*Smart Life Planner v1.0.0 — Developed by Awais Hassan |
+GitHub: [Awaishasan](https://github.com/Awaishasan) |
+muhammadawaishassan1@gmail.com*
